@@ -1,0 +1,39 @@
+kind: AdaptiveDialog
+modelDescription: "Pide al usuario el nuevo texto de una reclamación al proveedor. Úsalo SIEMPRE que el usuario quiera editar, cambiar o modificar el texto de una reclamación ('Quiero editar el texto de la reclamación del pedido X'). Devuelve NuevoTexto: después, llama a 'Consultar detalle de un pedido' con el mismo pedido y muestra el tema 'Confirmar reclamación' con TextoUsuario = NuevoTexto (si el usuario solo indicó cambios, redacta tú el texto completo aplicándolos, en tono formal)."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido de la reclamación que se quiere editar.
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Editar reclamación
+    triggerQueries:
+      - Quiero editar el texto de la reclamación del pedido
+      - Editar la reclamación
+      - Cambiar el texto de la reclamación
+
+  actions:
+    - kind: Question
+      id: preguntaTexto
+      variable: init:Topic.NuevoTexto
+      prompt: "✏️ Escribe el nuevo texto de la reclamación del pedido {Topic.Pedido}, o dime qué quieres cambiar (por ejemplo: «añade que aplicaremos la penalización del 0,5 % por semana»)."
+      entity: StringPrebuiltEntity
+      alwaysPrompt: true
+      interruptionPolicy:
+        allowInterruption: false
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+
+outputType:
+  properties:
+    NuevoTexto:
+      displayName: NuevoTexto
+      description: Texto nuevo (o cambios) indicado por el usuario para la reclamación.
+      type: String

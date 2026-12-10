@@ -33,7 +33,7 @@ El agente detecta los pedidos que ponen en riesgo hitos contractuales y permite 
 6. Se ha creado el **agente de Copilot Studio (harness estándar)** por API de Dataverse, con:
    - instrucciones;
    - 9 herramientas;
-   - 14 topics con **tarjetas adaptativas y botones** (panel, ficha, confirmaciones, resultado, cancelación y menú).
+   - 15 topics con **tarjetas adaptativas y botones** (panel, ficha, confirmaciones, resultado, cancelación y menú).
 
 ## Qué API de SAP se simula
 
@@ -63,7 +63,7 @@ flowchart LR
   U[Usuario<br/>Teams · M365 Copilot · Web] --> A[Copilot Studio<br/>harness estándar<br/>orquestación generativa]
   A -- 9 herramientas --> C[Conector personalizado<br/>OpenAPI 2.0 · autenticación básica]
   C -- HTTPS --> S[Servicio SAP CAP<br/>OData V4<br/>SAP BTP o Azure Container Apps]
-  A -- 14 topics --> T[Tarjetas adaptativas<br/>Power Fx]
+  A -- 15 topics --> T[Tarjetas adaptativas<br/>Power Fx]
 ```
 
 **Cómo trabaja el agente (patrón usado):**
@@ -85,7 +85,7 @@ Este patrón no necesita identificadores propios del entorno dentro de los topic
 | `sap-backend/db/data/*.csv` | Datos de SAP: 5 programas, 11 proveedores, 11 materiales, 14 pedidos, 5 facturas y 1 reclamación |
 | `sap-backend/openapi-copilot-studio.json` | OpenAPI 2.0 en español con 9 operaciones, base del conector |
 | `agent/instrucciones-agente.txt` | Instrucciones del agente |
-| `agent/topics/*.mcs.yml` | 14 topics con tarjetas adaptativas (Power Fx) |
+| `agent/topics/*.mcs.yml` | 15 topics con tarjetas adaptativas (Power Fx) |
 | `scripts/` | Despliegue del backend, el conector y la conexión, y el agente (Dataverse) |
 | `tests/probar_agente.py` | Prueba de extremo a extremo del agente publicado con el cliente oficial de Copilot Studio |
 | `skills/` | Comportamiento esperado de cada capacidad (documentación de diseño) |
@@ -174,6 +174,12 @@ La prueba recorre el guion de la demo (12 pasos más el inicio). Escribe en SAP,
 
 ## Lecciones aprendidas
 
+- **Vincular las herramientas a la referencia de conexión:** si las herramientas se crean por API, hay que asociar cada una a la referencia de conexión (relación `botcomponent_connectionreference`). Si no, el agente falla con `ConnectionReferenceNotFound`. El script `desplegar-agente.ps1` ya lo hace.
+- **Entradas "opcionales" de las herramientas:** Copilot Studio las trata como obligatorias y pregunta por ellas. En la descripción de cada entrada hay que indicar el valor por defecto y añadir "No lo preguntes".
+- **Un topic de confirmación por acción:** con un único topic de "aprobar o rechazar", el orquestador llegó a mezclar la acción y el número de pedido. Con *Confirmar aprobación* y *Confirmar rechazo* por separado, y la instrucción de usar el pedido de la petición actual, no se confunde.
+- **Cancelar y continuar:** conviene tener un topic para cancelar (*Operación cancelada*) y otro de menú. Si no, el usuario cae en el topic de *Fallback*.
+- **Texto editable sin campos de entrada:** el botón *Enviar* lleva el texto dentro de la frase que envía (`… con este texto: …`). Para editarlo, el agente pide el texto nuevo y vuelve a mostrar la tarjeta.
+- **Iconos en los botones:** los emojis en el título de un `Action.Submit` se ven desalineados. Mejor usarlos solo en los títulos de las tarjetas.
 - **Topics de tarjetas sin llamadas a herramientas:** que el orquestador llame a la herramienta y pase los datos al topic evita los identificadores de conexión propios de cada entorno dentro del YAML.
 - **Listas en las entradas de los topics:** se pasan como texto `a|b|c;d|e|f` y se convierten en tabla con `ForAll(Split(...))`. Hay que pedir en la descripción de la entrada que no se usen `|` ni `;` dentro de los textos.
 - **Publicar sin autenticación:** en un tenant con políticas, poner el agente en "Sin autenticación" para probar por Direct Line hace que la publicación **no se aplique** sin dar ningún error. Para pruebas automáticas, usa el cliente de Copilot Studio con un token de usuario.
