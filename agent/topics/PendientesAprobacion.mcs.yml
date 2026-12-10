@@ -71,9 +71,9 @@ beginDialog:
                             ] }
                           ] },
                           { type: "ActionSet", actions: [
-                            { type: "Action.Submit", title: "✅ Aprobar", style: "positive", data: "Quiero aprobar el pedido " & pedido },
-                            { type: "Action.Submit", title: "❌ Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & pedido },
-                            { type: "Action.Submit", title: "🔎 Revisar", data: "Enséñame el detalle del pedido " & pedido }
+                            { type: "Action.Submit", title: "Aprobar", style: "positive", data: "Quiero aprobar el pedido " & pedido },
+                            { type: "Action.Submit", title: "Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & pedido },
+                            { type: "Action.Submit", title: "Revisar", data: "Enséñame el detalle del pedido " & pedido }
                           ] }
                         ]
                       })

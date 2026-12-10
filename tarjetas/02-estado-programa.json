@@ -224,17 +224,17 @@
     {
       "type": "Action.Submit",
       "id": "panel",
-      "title": "🚨 Panel de riesgos"
+      "title": "Panel de riesgos"
     },
     {
       "type": "Action.Submit",
       "id": "pendientes",
-      "title": "✅ Pendientes de aprobar"
+      "title": "Pendientes de aprobar"
     },
     {
       "type": "Action.Submit",
       "id": "facturas",
-      "title": "🧾 Facturas bloqueadas"
+      "title": "Facturas bloqueadas"
     }
   ]
 }

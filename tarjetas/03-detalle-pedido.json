@@ -157,27 +157,27 @@
       "separator": true,
       "facts": [
         {
-          "title": "📅 Entrega prevista",
+          "title": "Entrega prevista",
           "value": "15/12/2026"
         },
         {
-          "title": "📅 Entrega estimada",
+          "title": "Entrega estimada",
           "value": "26/01/2027  (+42 días)"
         },
         {
-          "title": "🎯 Programa",
+          "title": "Programa",
           "value": "Radar 3D LTR-25 (vigilancia aérea)"
         },
         {
-          "title": "✍️ Nivel de aprobación",
+          "title": "Nivel de aprobación",
           "value": "Director/a de Programa"
         },
         {
-          "title": "🧾 Facturas",
+          "title": "Facturas",
           "value": "Sin facturas"
         },
         {
-          "title": "📣 Última reclamación",
+          "title": "Última reclamación",
           "value": "2026-11-28 - El proveedor comunica falta de obleas GaN en su fab. Nueva ETA: 26/01/2027 (42 días de retraso)."
         }
       ]
@@ -187,19 +187,19 @@
     {
       "type": "Action.Submit",
       "id": "reclamar",
-      "title": "📣 Reclamar al proveedor",
+      "title": "Reclamar al proveedor",
       "style": "destructive"
     },
     {
       "type": "Action.Submit",
       "id": "alternativa",
-      "title": "🔁 Buscar alternativa",
+      "title": "Buscar alternativa",
       "style": "positive"
     },
     {
       "type": "Action.Submit",
       "id": "panel",
-      "title": "🚨 Volver al panel"
+      "title": "Volver al panel"
     }
   ]
 }

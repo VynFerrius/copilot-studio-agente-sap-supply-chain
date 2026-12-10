@@ -80,15 +80,15 @@ beginDialog:
                                 items: [ { type: "TextBlock", weight: "Bolder", horizontalAlignment: "Right", text: Text(importe, "#,##0", "es-ES") & " €" } ] }
                             ]
                           },
-                          { type: "ActionSet", actions: [ { type: "Action.Submit", title: "🔎 Ver detalle", data: "Enséñame el detalle del pedido " & pedido } ] }
+                          { type: "ActionSet", actions: [ { type: "Action.Submit", title: "Ver detalle", data: "Enséñame el detalle del pedido " & pedido } ] }
                         ]
                       })
                   },
                   {
                     type: "ActionSet", separator: true, spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "✅ Pendientes de aprobar", data: "¿Qué pedidos tengo pendientes de aprobar?" },
-                      { type: "Action.Submit", title: "📊 Estado de un programa", data: "Quiero elegir un programa para ver su estado" }
+                      { type: "Action.Submit", title: "Pendientes de aprobar", data: "¿Qué pedidos tengo pendientes de aprobar?" },
+                      { type: "Action.Submit", title: "Estado de un programa", data: "Quiero elegir un programa para ver su estado" }
                     ]
                   }
                 ]

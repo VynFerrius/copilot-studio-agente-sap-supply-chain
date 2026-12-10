@@ -68,14 +68,25 @@ $herramientas = @(
   @{ op = "ConsultarResumenPrograma"; nombre = "Consultar resumen de un programa"; desc = "Devuelve de SAP el estado de suministro de un programa: hito, días al hito, presupuesto comprometido, retrasos, pendientes, facturas bloqueadas, semáforo y diagnóstico."; inputs = @(@{ n = "programa"; d = "Código del programa: PRG-LTR25, PRG-NGWS, PRG-SIRIO, PRG-ATMTWR o PRG-HALCON." }) },
   @{ op = "ConsultarDetallePedido"; nombre = "Consultar detalle de un pedido"; desc = "Devuelve de SAP el detalle completo de un pedido de compra: estado, fechas, retraso, hito, proveedor, material, stock, facturas y última reclamación."; inputs = @(@{ n = "pedido"; d = "Número de pedido de compra SAP de 10 dígitos que empieza por 45." }) },
   @{ op = "BuscarProveedorAlternativo"; nombre = "Buscar proveedor alternativo"; desc = "Para un pedido retrasado, devuelve de SAP el proveedor alternativo homologado, su rating y OTD, y si ya existe un pedido de cobertura."; inputs = @(@{ n = "pedido"; d = "Número de pedido de compra SAP retrasado." }) },
-  @{ op = "AprobarPedido"; nombre = "Aprobar pedido en SAP"; desc = "Aprueba en SAP un pedido pendiente. Úsala SOLO después de que el usuario confirme con 'Sí, confirmo: aprueba el pedido'. SAP puede bloquearla (ITAR, Comité)."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "comentario"; d = "Comentario de aprobación." }, @{ n = "aprobador"; d = "Nombre de quien aprueba." }) },
-  @{ op = "RechazarPedido"; nombre = "Rechazar pedido en SAP"; desc = "Rechaza en SAP un pedido pendiente. Úsala SOLO después de que el usuario confirme con 'Sí, confirmo: rechaza el pedido'. El motivo es obligatorio."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "motivo"; d = "Motivo del rechazo." }, @{ n = "aprobador"; d = "Nombre de quien rechaza." }) },
-  @{ op = "ReclamarProveedor"; nombre = "Reclamar al proveedor en SAP"; desc = "Registra en SAP una reclamación de fecha de entrega y la envía al proveedor. Úsala SOLO después de que el usuario confirme con 'Sí, envía la reclamación'."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "mensaje"; d = "Texto de la reclamación (opcional)." }, @{ n = "solicitante"; d = "Nombre de quien reclama." }) }
+  @{ op = "AprobarPedido"; nombre = "Aprobar pedido en SAP"; desc = "Aprueba en SAP un pedido pendiente. Úsala SOLO después de que el usuario confirme con 'Sí, confirmo: aprueba el pedido'. SAP puede bloquearla (ITAR, Comité)."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "comentario"; d = "Comentario de aprobación. Si el usuario no ha dado ninguno, pon Aprobado desde el agente de Copilot Studio. No lo preguntes." }, @{ n = "aprobador"; d = "Nombre del usuario. Si no lo conoces, pon Usuario de Copilot Studio. No lo preguntes." }) },
+  @{ op = "RechazarPedido"; nombre = "Rechazar pedido en SAP"; desc = "Rechaza en SAP un pedido pendiente. Úsala SOLO después de que el usuario confirme con 'Sí, confirmo: rechaza el pedido'. El motivo es obligatorio."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "motivo"; d = "Motivo del rechazo." }, @{ n = "aprobador"; d = "Nombre del usuario. Si no lo conoces, pon Usuario de Copilot Studio. No lo preguntes." }) },
+  @{ op = "ReclamarProveedor"; nombre = "Reclamar al proveedor en SAP"; desc = "Registra en SAP una reclamación de fecha de entrega y la envía al proveedor. Úsala SOLO después de que el usuario confirme con 'Sí, envía la reclamación'."; inputs = @(@{ n = "pedido"; d = "Número de pedido." }, @{ n = "mensaje"; d = "Texto de la reclamación: copia literalmente lo que va después de con este texto: en el mensaje de confirmación del usuario. No lo preguntes." }, @{ n = "solicitante"; d = "Nombre del usuario. Si no lo conoces, pon Usuario de Copilot Studio. No lo preguntes." }) }
 )
 foreach ($t in $herramientas) {
   $ins = if ($t.inputs.Count) { "inputs:`n" + (($t.inputs | ForEach-Object { "  - kind: AutomaticTaskInput`n    propertyName: $($_.n)`n    description: `"$($_.d)`"" }) -join "`n") + "`n" } else { "" }
   $yml = "kind: TaskDialog`n$ins" + "modelDisplayName: $($t.nombre)`nmodelDescription: `"$($t.desc)`"`noutputs: []`naction:`n  kind: InvokeConnectorTaskAction`n  connectionReference: $crName`n  connectionProperties:`n    mode: Maker`n  operationId: $($t.op)`noutputMode: All"
   Componente "$Schema.action.$($t.op)" $t.nombre $t.desc 9 $yml
+}
+
+# 4b. Vincular las herramientas a la referencia de conexión (sin esto: ConnectionReferenceNotFound)
+if ($ConnectorApi) {
+  $crId = (Invoke-RestMethod "$api/connectionreferences?`$select=connectionreferenceid&`$filter=connectionreferencelogicalname eq '$crName'" -Headers $H).value[0].connectionreferenceid
+  $ya = (Invoke-RestMethod "$api/connectionreferences($crId)/botcomponent_connectionreference?`$select=botcomponentid" -Headers $H).value.botcomponentid
+  $acciones = (Invoke-RestMethod "$api/botcomponents?`$select=botcomponentid&`$filter=_parentbotid_value eq $botId and startswith(schemaname,'$Schema.action.')" -Headers $H).value
+  foreach ($a in $acciones | Where-Object { $_.botcomponentid -notin $ya }) {
+    $ref = @{ "@odata.id" = "$api/botcomponents($($a.botcomponentid))" } | ConvertTo-Json
+    Invoke-RestMethod "$api/connectionreferences($crId)/botcomponent_connectionreference/`$ref" -Method Post -Headers $H -ContentType "application/json" -Body $ref | Out-Null
+  }
 }
 
 # 5. Topics

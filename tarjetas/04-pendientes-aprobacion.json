@@ -84,7 +84,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "aprobar",
-                  "title": "✅ Aprobar",
+                  "title": "Aprobar",
                   "style": "positive",
                   "data": {
                     "pedido": "4500018252"
@@ -93,7 +93,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "rechazar",
-                  "title": "❌ Rechazar",
+                  "title": "Rechazar",
                   "style": "destructive",
                   "data": {
                     "pedido": "4500018252"
@@ -102,7 +102,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Revisar",
+                  "title": "Revisar",
                   "data": {
                     "pedido": "4500018252"
                   }
@@ -169,7 +169,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "aprobar",
-                  "title": "✅ Aprobar",
+                  "title": "Aprobar",
                   "style": "positive",
                   "data": {
                     "pedido": "4500018245"
@@ -178,7 +178,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "rechazar",
-                  "title": "❌ Rechazar",
+                  "title": "Rechazar",
                   "style": "destructive",
                   "data": {
                     "pedido": "4500018245"
@@ -187,7 +187,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Revisar",
+                  "title": "Revisar",
                   "data": {
                     "pedido": "4500018245"
                   }
@@ -254,7 +254,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "aprobar",
-                  "title": "✅ Aprobar",
+                  "title": "Aprobar",
                   "style": "positive",
                   "data": {
                     "pedido": "4500018260"
@@ -263,7 +263,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "rechazar",
-                  "title": "❌ Rechazar",
+                  "title": "Rechazar",
                   "style": "destructive",
                   "data": {
                     "pedido": "4500018260"
@@ -272,7 +272,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Revisar",
+                  "title": "Revisar",
                   "data": {
                     "pedido": "4500018260"
                   }
@@ -339,7 +339,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "aprobar",
-                  "title": "✅ Aprobar",
+                  "title": "Aprobar",
                   "style": "positive",
                   "data": {
                     "pedido": "4500018266"
@@ -348,7 +348,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "rechazar",
-                  "title": "❌ Rechazar",
+                  "title": "Rechazar",
                   "style": "destructive",
                   "data": {
                     "pedido": "4500018266"
@@ -357,7 +357,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Revisar",
+                  "title": "Revisar",
                   "data": {
                     "pedido": "4500018266"
                   }

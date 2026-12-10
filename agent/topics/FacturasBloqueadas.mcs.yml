@@ -66,13 +66,13 @@ beginDialog:
                               { type: "TextBlock", weight: "Bolder", horizontalAlignment: "Right", text: Text(importe, "#,##0", "es-ES") & " €" }
                             ] }
                           ] },
-                          { type: "ActionSet", actions: [ { type: "Action.Submit", title: "🔎 Ver pedido " & pedido, data: "Enséñame el detalle del pedido " & pedido } ] }
+                          { type: "ActionSet", actions: [ { type: "Action.Submit", title: "Ver pedido " & pedido, data: "Enséñame el detalle del pedido " & pedido } ] }
                         ]
                       })
                   },
                   {
                     type: "ActionSet", separator: true, spacing: "Medium",
-                    actions: [ { type: "Action.Submit", title: "🚨 Panel de riesgos", data: "Enséñame el panel de riesgos de suministro" } ]
+                    actions: [ { type: "Action.Submit", title: "Panel de riesgos", data: "Enséñame el panel de riesgos de suministro" } ]
                   }
                 ]
               }

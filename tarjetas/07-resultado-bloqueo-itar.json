@@ -68,12 +68,12 @@
     {
       "type": "Action.Submit",
       "id": "pendientes",
-      "title": "✅ Ver pendientes"
+      "title": "Ver pendientes"
     },
     {
       "type": "Action.Submit",
       "id": "panel",
-      "title": "🚨 Panel de riesgos"
+      "title": "Panel de riesgos"
     }
   ]
 }

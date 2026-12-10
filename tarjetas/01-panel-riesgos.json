@@ -104,7 +104,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018231"
                   }
@@ -182,7 +182,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018188"
                   }
@@ -260,7 +260,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018201"
                   }
@@ -338,7 +338,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018199"
                   }
@@ -416,7 +416,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018245"
                   }
@@ -494,7 +494,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver detalle",
+                  "title": "Ver detalle",
                   "data": {
                     "pedido": "4500018252"
                   }
@@ -510,12 +510,12 @@
     {
       "type": "Action.Submit",
       "id": "pendientes",
-      "title": "✅ Pendientes de aprobar"
+      "title": "Pendientes de aprobar"
     },
     {
       "type": "Action.Submit",
       "id": "programa",
-      "title": "📊 Estado de un programa"
+      "title": "Estado de un programa"
     }
   ]
 }

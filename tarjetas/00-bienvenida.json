@@ -107,24 +107,24 @@
     {
       "type": "Action.Submit",
       "id": "panel",
-      "title": "🚨 Panel de riesgos",
+      "title": "Panel de riesgos",
       "style": "destructive"
     },
     {
       "type": "Action.Submit",
       "id": "pendientes",
-      "title": "✅ Pendientes de aprobar",
+      "title": "Pendientes de aprobar",
       "style": "positive"
     },
     {
       "type": "Action.Submit",
       "id": "programa",
-      "title": "📊 Estado de un programa"
+      "title": "Estado de un programa"
     },
     {
       "type": "Action.Submit",
       "id": "facturas",
-      "title": "🧾 Facturas bloqueadas"
+      "title": "Facturas bloqueadas"
     }
   ]
 }

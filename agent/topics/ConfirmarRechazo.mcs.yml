@@ -67,7 +67,7 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", style: "destructive", title: "❌ Confirmar rechazo", data: "Sí, confirmo: rechaza el pedido " & Topic.Pedido & ". Motivo: " & Topic.Motivo },
+                      { type: "Action.Submit", style: "destructive", title: "Confirmar rechazo", data: "Sí, confirmo: rechaza el pedido " & Topic.Pedido & ". Motivo: " & Topic.Motivo },
                       { type: "Action.Submit", title: "Cancelar", data: "Cancela, no hagas nada con el pedido " & Topic.Pedido }
                     ]
                   }

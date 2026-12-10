@@ -82,14 +82,14 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium", isVisible: !IsBlank(Topic.PedidoCobertura),
                     actions: [
-                      { type: "Action.Submit", title: "✅ Aprobar pedido de cobertura " & Topic.PedidoCobertura, style: "positive", data: "Quiero aprobar el pedido " & Topic.PedidoCobertura }
+                      { type: "Action.Submit", title: "Aprobar pedido de cobertura " & Topic.PedidoCobertura, style: "positive", data: "Quiero aprobar el pedido " & Topic.PedidoCobertura }
                     ]
                   },
                   {
                     type: "ActionSet",
                     actions: [
-                      { type: "Action.Submit", title: "📣 Reclamar al proveedor actual", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
-                      { type: "Action.Submit", title: "🚨 Volver al panel", data: "Enséñame el panel de riesgos de suministro" }
+                      { type: "Action.Submit", title: "Reclamar al proveedor actual", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Volver al panel", data: "Enséñame el panel de riesgos de suministro" }
                     ]
                   }
                 ]

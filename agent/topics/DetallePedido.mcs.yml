@@ -129,31 +129,31 @@ beginDialog:
                   {
                     type: "FactSet", separator: true,
                     facts: [
-                      { title: "📅 Entrega prevista", value: Topic.EntregaPrevista },
-                      { title: "📅 Entrega estimada", value: Topic.EntregaEstimada & If(Topic.DiasRetraso > 0, "  (+" & Text(Topic.DiasRetraso) & " días)", "") },
-                      { title: "🎯 Programa", value: Topic.Programa },
-                      { title: "✍️ Aprobación", value: Topic.NivelAprobacion },
-                      { title: "🧾 Facturas", value: Topic.Facturas },
-                      { title: "📣 Reclamación", value: Topic.UltimaReclamacion }
+                      { title: "Entrega prevista", value: Topic.EntregaPrevista },
+                      { title: "Entrega estimada", value: Topic.EntregaEstimada & If(Topic.DiasRetraso > 0, "  (+" & Text(Topic.DiasRetraso) & " días)", "") },
+                      { title: "Programa", value: Topic.Programa },
+                      { title: "Aprobación", value: Topic.NivelAprobacion },
+                      { title: "Facturas", value: Topic.Facturas },
+                      { title: "Reclamación", value: Topic.UltimaReclamacion }
                     ]
                   },
                   {
                     type: "ActionSet", spacing: "Medium", isVisible: Topic.Estado = "Pendiente aprobación",
                     actions: [
-                      { type: "Action.Submit", title: "✅ Aprobar", style: "positive", data: "Quiero aprobar el pedido " & Topic.Pedido },
-                      { type: "Action.Submit", title: "❌ Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & Topic.Pedido }
+                      { type: "Action.Submit", title: "Aprobar", style: "positive", data: "Quiero aprobar el pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & Topic.Pedido }
                     ]
                   },
                   {
                     type: "ActionSet", spacing: "Medium", isVisible: !(Topic.Estado in ["Pendiente aprobación", "Recibido", "Rechazado"]),
                     actions: [
-                      { type: "Action.Submit", title: "📣 Reclamar al proveedor", style: "destructive", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
-                      { type: "Action.Submit", title: "🔁 Buscar alternativa", style: "positive", data: "Busca un proveedor alternativo para el pedido " & Topic.Pedido }
+                      { type: "Action.Submit", title: "Reclamar al proveedor", style: "destructive", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Buscar alternativa", style: "positive", data: "Busca un proveedor alternativo para el pedido " & Topic.Pedido }
                     ]
                   },
                   {
                     type: "ActionSet",
-                    actions: [ { type: "Action.Submit", title: "🚨 Volver al panel", data: "Enséñame el panel de riesgos de suministro" } ]
+                    actions: [ { type: "Action.Submit", title: "Volver al panel", data: "Enséñame el panel de riesgos de suministro" } ]
                   }
                 ]
               }

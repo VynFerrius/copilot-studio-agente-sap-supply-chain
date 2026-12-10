@@ -60,8 +60,8 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "✅ Ver pendientes", data: "¿Qué pedidos tengo pendientes de aprobar?" },
-                      { type: "Action.Submit", title: "🚨 Panel de riesgos", data: "Enséñame el panel de riesgos de suministro" }
+                      { type: "Action.Submit", title: "Ver pendientes", data: "¿Qué pedidos tengo pendientes de aprobar?" },
+                      { type: "Action.Submit", title: "Panel de riesgos", data: "Enséñame el panel de riesgos de suministro" }
                     ]
                   }
                 ]

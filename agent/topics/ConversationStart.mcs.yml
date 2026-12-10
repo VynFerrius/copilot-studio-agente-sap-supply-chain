@@ -34,15 +34,15 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "🚨 Panel de riesgos", style: "destructive", data: "Enséñame el panel de riesgos de suministro" },
-                      { type: "Action.Submit", title: "✅ Pendientes de aprobar", style: "positive", data: "¿Qué pedidos tengo pendientes de aprobar?" }
+                      { type: "Action.Submit", title: "Panel de riesgos", style: "destructive", data: "Enséñame el panel de riesgos de suministro" },
+                      { type: "Action.Submit", title: "Pendientes de aprobar", style: "positive", data: "¿Qué pedidos tengo pendientes de aprobar?" }
                     ]
                   },
                   {
                     type: "ActionSet",
                     actions: [
-                      { type: "Action.Submit", title: "📊 Estado de un programa", data: "Quiero elegir un programa para ver su estado" },
-                      { type: "Action.Submit", title: "🧾 Facturas bloqueadas", data: "¿Qué facturas están bloqueadas?" }
+                      { type: "Action.Submit", title: "Estado de un programa", data: "Quiero elegir un programa para ver su estado" },
+                      { type: "Action.Submit", title: "Facturas bloqueadas", data: "¿Qué facturas están bloqueadas?" }
                     ]
                   }
                 ]

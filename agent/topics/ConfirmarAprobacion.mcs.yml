@@ -74,7 +74,7 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", style: "positive", title: "✅ Confirmar aprobación", data: "Sí, confirmo: aprueba el pedido " & Topic.Pedido },
+                      { type: "Action.Submit", style: "positive", title: "Confirmar aprobación", data: "Sí, confirmo: aprueba el pedido " & Topic.Pedido },
                       { type: "Action.Submit", title: "Cancelar", data: "Cancela, no hagas nada con el pedido " & Topic.Pedido }
                     ]
                   }

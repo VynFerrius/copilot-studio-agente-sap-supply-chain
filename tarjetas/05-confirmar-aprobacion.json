@@ -72,7 +72,7 @@
     {
       "type": "Action.Submit",
       "id": "confirmar",
-      "title": "✅ Confirmar aprobación",
+      "title": "Confirmar aprobación",
       "style": "positive"
     },
     {

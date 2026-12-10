@@ -28,16 +28,16 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "📡 Radar 3D LTR-25", data: "¿Cómo va el programa PRG-LTR25 (Radar 3D LTR-25)?" },
-                      { type: "Action.Submit", title: "✈️ NGWS · Sensores", data: "¿Cómo va el programa PRG-NGWS (NGWS - Pilar Sensores)?" },
-                      { type: "Action.Submit", title: "🛩️ UAV SIRIO", data: "¿Cómo va el programa PRG-SIRIO (UAV táctico SIRIO)?" }
+                      { type: "Action.Submit", title: "Radar 3D LTR-25", data: "¿Cómo va el programa PRG-LTR25 (Radar 3D LTR-25)?" },
+                      { type: "Action.Submit", title: "NGWS · Sensores", data: "¿Cómo va el programa PRG-NGWS (NGWS - Pilar Sensores)?" },
+                      { type: "Action.Submit", title: "UAV SIRIO", data: "¿Cómo va el programa PRG-SIRIO (UAV táctico SIRIO)?" }
                     ]
                   },
                   {
                     type: "ActionSet",
                     actions: [
-                      { type: "Action.Submit", title: "🗼 Torre digital ATM", data: "¿Cómo va el programa PRG-ATMTWR (Torre digital ATM)?" },
-                      { type: "Action.Submit", title: "🔧 Halcón II · MRO", data: "¿Cómo va el programa PRG-HALCON (Halcón II - MRO aviónica)?" }
+                      { type: "Action.Submit", title: "Torre digital ATM", data: "¿Cómo va el programa PRG-ATMTWR (Torre digital ATM)?" },
+                      { type: "Action.Submit", title: "Halcón II · MRO", data: "¿Cómo va el programa PRG-HALCON (Halcón II - MRO aviónica)?" }
                     ]
                   }
                 ]

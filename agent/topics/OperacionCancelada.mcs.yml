@@ -58,8 +58,8 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "🙏 Gracias", data: "Gracias" },
-                      { type: "Action.Submit", title: "▶️ Continuar", style: "positive", data: "Muéstrame el menú de opciones" }
+                      { type: "Action.Submit", title: "Gracias", data: "Gracias" },
+                      { type: "Action.Submit", title: "Continuar", style: "positive", data: "Muéstrame el menú de opciones" }
                     ]
                   }
                 ]

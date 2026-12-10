@@ -119,13 +119,13 @@
     {
       "type": "Action.Submit",
       "id": "aprobarCobertura",
-      "title": "✅ Aprobar pedido de cobertura 4500018245",
+      "title": "Aprobar pedido de cobertura 4500018245",
       "style": "positive"
     },
     {
       "type": "Action.Submit",
       "id": "reclamar",
-      "title": "📣 Reclamar al actual"
+      "title": "Reclamar al actual"
     }
   ]
 }

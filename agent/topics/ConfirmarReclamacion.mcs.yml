@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Muestra la tarjeta de CONFIRMACIÓN antes de enviar una reclamación de entrega a un proveedor en SAP. Úsalo SIEMPRE que el usuario quiera reclamar, presionar o pedir fecha a un proveedor, DESPUÉS de llamar a 'Consultar detalle de un pedido' y ANTES de llamar a 'Reclamar al proveedor en SAP'."
+modelDescription: "Muestra la tarjeta de CONFIRMACIÓN antes de enviar una reclamación de entrega a un proveedor en SAP, con botones Enviar, Editar texto y Cancelar. Úsalo SIEMPRE que el usuario quiera reclamar, presionar o pedir fecha a un proveedor (DESPUÉS de llamar a 'Consultar detalle de un pedido' y ANTES de llamar a 'Reclamar al proveedor en SAP'), y también cuando el usuario haya escrito un texto nuevo para la reclamación."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: Pedido
@@ -22,6 +22,9 @@ inputs:
   - kind: AutomaticTaskInput
     propertyName: UltimaReclamacion
     description: Última reclamación (campo ultimaReclamacion).
+  - kind: AutomaticTaskInput
+    propertyName: TextoUsuario
+    description: "Texto de la reclamación escrito por el usuario, literal. Si el usuario NO ha escrito un texto propio, pon exactamente la palabra estandar. No preguntes por este dato."
 
 beginDialog:
   kind: OnRecognizedIntent
@@ -33,6 +36,14 @@ beginDialog:
       - Reclama al proveedor
 
   actions:
+    - kind: SetVariable
+      id: setTexto
+      variable: Topic.Texto
+      value: |-
+        =If(IsBlank(Topic.TextoUsuario) || Lower(Trim(Topic.TextoUsuario)) in ["estandar", "estándar"],
+          "Les reclamamos confirmación urgente de la fecha de entrega del pedido " & Topic.Pedido & " (" & Topic.Descripcion & "). El retraso compromete el hito " & Topic.Hito & ". Rogamos plan de recuperación en un máximo de 48 horas, conforme a las condiciones del pedido.",
+          Topic.TextoUsuario)
+
     - kind: SendActivity
       id: tarjetaReclamacion
       activity:
@@ -65,14 +76,14 @@ beginDialog:
                     type: "Container", style: "emphasis",
                     items: [
                       { type: "TextBlock", text: "✉️ Texto que se enviará", isSubtle: true, size: "Small", weight: "Bolder" },
-                      { type: "TextBlock", wrap: true,
-                        text: "Les reclamamos confirmación urgente de la fecha de entrega del pedido " & Topic.Pedido & " (" & Topic.Descripcion & "). El retraso compromete el hito " & Topic.Hito & ". Rogamos plan de recuperación en un máximo de 48 horas, conforme a las condiciones del pedido." }
+                      { type: "TextBlock", wrap: true, text: Topic.Texto }
                     ]
                   },
                   {
                     type: "ActionSet", spacing: "Medium",
                     actions: [
-                      { type: "Action.Submit", title: "📨 Enviar reclamación", style: "destructive", data: "Sí, envía la reclamación del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Enviar reclamación", style: "destructive", data: "Sí, envía la reclamación del pedido " & Topic.Pedido & " con este texto: " & Topic.Texto },
+                      { type: "Action.Submit", title: "Editar texto", data: "Quiero editar el texto de la reclamación del pedido " & Topic.Pedido },
                       { type: "Action.Submit", title: "Cancelar", data: "Cancela, no reclames el pedido " & Topic.Pedido }
                     ]
                   }
@@ -101,4 +112,7 @@ inputType:
       type: String
     UltimaReclamacion:
       displayName: UltimaReclamacion
+      type: String
+    TextoUsuario:
+      displayName: TextoUsuario
       type: String

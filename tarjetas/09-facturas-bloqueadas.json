@@ -82,7 +82,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver pedido 4500018150",
+                  "title": "Ver pedido 4500018150",
                   "data": {
                     "pedido": "4500018150"
                   }
@@ -147,7 +147,7 @@
                 {
                   "type": "Action.Submit",
                   "id": "detalle",
-                  "title": "🔎 Ver pedido 4500018188",
+                  "title": "Ver pedido 4500018188",
                   "data": {
                     "pedido": "4500018188"
                   }
@@ -163,7 +163,7 @@
     {
       "type": "Action.Submit",
       "id": "panel",
-      "title": "🚨 Panel de riesgos"
+      "title": "Panel de riesgos"
     }
   ]
 }
