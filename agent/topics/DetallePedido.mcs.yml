@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Muestra la ficha (tarjeta adaptativa) con el DETALLE DE UN PEDIDO DE COMPRA SAP y botones para aprobar, rechazar, reclamar o buscar alternativa. Úsalo SIEMPRE que el usuario mencione un número de pedido (10 dígitos que empieza por 45) o pida ver un pedido, DESPUÉS de llamar a la herramienta 'Consultar detalle de un pedido'. Copia los valores tal como los devuelve la herramienta; las fechas en dd/mm/aaaa."
+modelDescription: "Muestra la ficha (tarjeta adaptativa) con el DETALLE DE UN PEDIDO DE COMPRA SAP y botones para aprobar, rechazar, reclamar o buscar alternativa. NO lo uses NUNCA cuando el usuario pida aprobar, rechazar, confirmar o reclamar un pedido (para eso están Confirmar aprobación, Confirmar rechazo y Confirmar reclamación). Úsalo cuando el usuario quiera VER o consultar un pedido, mencione un número de pedido sin pedir ninguna acción (10 dígitos que empieza por 45) o pida ver un pedido, DESPUÉS de llamar a la herramienta 'Consultar detalle de un pedido'. Copia los valores tal como los devuelve la herramienta; las fechas en dd/mm/aaaa."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: Pedido
@@ -140,8 +140,8 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium", isVisible: Topic.Estado = "Pendiente aprobación",
                     actions: [
-                      { type: "Action.Submit", title: "Aprobar", style: "positive", data: "Quiero aprobar el pedido " & Topic.Pedido },
-                      { type: "Action.Submit", title: "Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & Topic.Pedido }
+                      { type: "Action.Submit", title: "Aprobar", style: "positive", data: "Muéstrame la confirmación para aprobar el pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Rechazar", style: "destructive", data: "Muéstrame la confirmación para rechazar el pedido " & Topic.Pedido }
                     ]
                   },
                   {

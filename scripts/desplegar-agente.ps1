@@ -3,7 +3,7 @@ param(
   [string]$ConnectorApi,               # shared_sap-20compras-...
   [string]$ConnectionId,               # id de la conexión creada con usuario/contraseña
   [string]$Schema = "new_centinelaSap",
-  [string]$NombreAgente = "Supply Chain Defensa (SAP)",
+  [string]$NombreAgente = "SAPiens - Supply Chain Defensa",
   [switch]$Publicar
 )
 $ErrorActionPreference = "Stop"

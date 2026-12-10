@@ -82,7 +82,7 @@ beginDialog:
                   {
                     type: "ActionSet", spacing: "Medium", isVisible: !IsBlank(Topic.PedidoCobertura),
                     actions: [
-                      { type: "Action.Submit", title: "Aprobar pedido de cobertura " & Topic.PedidoCobertura, style: "positive", data: "Quiero aprobar el pedido " & Topic.PedidoCobertura }
+                      { type: "Action.Submit", title: "Aprobar pedido de cobertura " & Topic.PedidoCobertura, style: "positive", data: "Muéstrame la confirmación para aprobar el pedido " & Topic.PedidoCobertura }
                     ]
                   },
                   {

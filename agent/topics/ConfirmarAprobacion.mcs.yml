@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Muestra la tarjeta CONFIRMAR APROBACIÓN de un pedido SAP. Úsalo SOLO cuando el usuario pida APROBAR un pedido ('Quiero aprobar el pedido X'), DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Aprobar pedido en SAP'. Nunca lo uses para rechazos: para rechazar existe el tema 'Confirmar rechazo'."
+modelDescription: "Muestra la tarjeta CONFIRMAR APROBACIÓN de un pedido SAP. Úsalo SIEMPRE que el usuario pida APROBAR un pedido ('Quiero aprobar el pedido X', 'Aprueba el X', 'Muéstrame la confirmación para aprobar el pedido X'), en lugar de la ficha 'Detalle de pedido', DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Aprobar pedido en SAP'. Nunca lo uses para rechazos: para rechazar existe el tema 'Confirmar rechazo'."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: Pedido
@@ -33,6 +33,7 @@ beginDialog:
     displayName: Confirmar aprobación
     triggerQueries:
       - Quiero aprobar el pedido
+      - Muéstrame la confirmación para aprobar el pedido
       - Aprueba el pedido
 
   actions:

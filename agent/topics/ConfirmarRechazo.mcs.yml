@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Muestra la tarjeta CONFIRMAR RECHAZO de un pedido SAP. Úsalo SOLO cuando el usuario pida RECHAZAR un pedido ('Quiero rechazar el pedido X'), DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Rechazar pedido en SAP'. Necesitas el motivo: si el usuario no lo ha dado, pregúntalo antes y, cuando conteste, usa este tema con el mismo pedido X. Nunca lo uses para aprobaciones."
+modelDescription: "Muestra la tarjeta CONFIRMAR RECHAZO de un pedido SAP. Úsalo SIEMPRE que el usuario pida RECHAZAR un pedido ('Quiero rechazar el pedido X', 'Muéstrame la confirmación para rechazar el pedido X'), en lugar de la ficha 'Detalle de pedido', DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Rechazar pedido en SAP'. Necesitas el motivo: si el usuario no lo ha dado, pregúntalo antes y, cuando conteste, usa este tema con el mismo pedido X. Nunca lo uses para aprobaciones."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: Pedido
@@ -30,6 +30,7 @@ beginDialog:
     displayName: Confirmar rechazo
     triggerQueries:
       - Quiero rechazar el pedido
+      - Muéstrame la confirmación para rechazar el pedido
       - Rechaza el pedido
 
   actions:
