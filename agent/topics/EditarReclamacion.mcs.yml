@@ -19,7 +19,7 @@ beginDialog:
     - kind: Question
       id: preguntaTexto
       variable: init:Topic.NuevoTexto
-      prompt: "✏️ Escribe el nuevo texto de la reclamación del pedido {Topic.Pedido}, o dime qué quieres cambiar (por ejemplo: «añade que aplicaremos la penalización del 0,5 % por semana»)."
+      prompt: "✏️ Escribe el nuevo texto de la reclamación del pedido {Topic.Pedido}, o dime qué quieres cambiar."
       entity: StringPrebuiltEntity
       alwaysPrompt: true
       interruptionPolicy:
