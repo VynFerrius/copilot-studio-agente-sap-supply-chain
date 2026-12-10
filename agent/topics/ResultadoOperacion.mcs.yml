@@ -1,0 +1,89 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta con el RESULTADO DE UNA OPERACIÓN EN SAP (aprobación, rechazo o reclamación), en verde si se ha hecho y en rojo si SAP la ha bloqueado. Úsalo SIEMPRE justo DESPUÉS de llamar a 'Aprobar pedido en SAP', 'Rechazar pedido en SAP' o 'Reclamar al proveedor en SAP', copiando literalmente la respuesta de SAP."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Operacion
+    description: "aprobación, rechazo o reclamación."
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido.
+  - kind: AutomaticTaskInput
+    propertyName: Ok
+    description: "si si SAP devolvió ok = true, no si devolvió ok = false."
+  - kind: AutomaticTaskInput
+    propertyName: Estado
+    description: Estado devuelto por SAP (campo estado).
+  - kind: AutomaticTaskInput
+    propertyName: Mensaje
+    description: Mensaje devuelto por SAP (campo mensaje), literal.
+  - kind: AutomaticTaskInput
+    propertyName: SiguientePaso
+    description: Siguiente paso devuelto por SAP (campo siguientePaso), literal. Vacío si no hay.
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Resultado de la operación
+    triggerQueries:
+      - Resultado de la operación en SAP
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaResultado
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", bleed: true, style: If(Lower(Topic.Ok) = "si", "good", "attention"),
+                    items: [
+                      { type: "ColumnSet", columns: [
+                        { type: "Column", width: "auto", items: [ { type: "TextBlock", text: If(Lower(Topic.Ok) = "si", "✅", "⛔"), size: "ExtraLarge" } ] },
+                        { type: "Column", width: "stretch", items: [
+                          { type: "TextBlock", weight: "Bolder", size: "Medium", wrap: true,
+                            text: If(Lower(Topic.Ok) = "si", "Hecho en SAP · " & Topic.Operacion & " del pedido " & Topic.Pedido, "SAP ha bloqueado la " & Topic.Operacion & " del pedido " & Topic.Pedido) },
+                          { type: "TextBlock", spacing: "None", isSubtle: true, wrap: true, text: "Estado en SAP: " & Topic.Estado & " · " & Text(Now(), "dd/mm/yyyy hh:mm") }
+                        ] }
+                      ] }
+                    ]
+                  },
+                  { type: "TextBlock", wrap: true, text: Topic.Mensaje },
+                  { type: "Container", style: "emphasis", isVisible: !IsBlank(Topic.SiguientePaso),
+                    items: [ { type: "TextBlock", wrap: true, text: "➡️ Siguiente paso: " & Topic.SiguientePaso } ] },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "✅ Ver pendientes", data: "¿Qué pedidos tengo pendientes de aprobar?" },
+                      { type: "Action.Submit", title: "🚨 Panel de riesgos", data: "Enséñame el panel de riesgos de suministro" }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Operacion:
+      displayName: Operacion
+      type: String
+    Pedido:
+      displayName: Pedido
+      type: String
+    Ok:
+      displayName: Ok
+      type: String
+    Estado:
+      displayName: Estado
+      type: String
+    Mensaje:
+      displayName: Mensaje
+      type: String
+    SiguientePaso:
+      displayName: SiguientePaso
+      type: String

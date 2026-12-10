@@ -1,0 +1,44 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra el MENÚ de opciones del agente (panel de riesgos, pendientes de aprobar, estado de un programa, facturas bloqueadas). Úsalo cuando el usuario pulse Continuar, pida el menú, pregunte qué puedes hacer o quiera seguir con otra consulta."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Menú de opciones
+    triggerQueries:
+      - Muéstrame el menú de opciones
+      - Qué puedes hacer
+      - Quiero seguir con otra consulta
+      - Menú
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaMenu
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  { type: "TextBlock", text: "¿Seguimos? Elige por dónde continuar", weight: "Bolder", size: "Medium", wrap: true },
+                  { type: "TextBlock", text: "Todo se consulta en SAP en tiempo real.", isSubtle: true, spacing: "None", wrap: true },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "🚨 Panel de riesgos", style: "destructive", data: "Enséñame el panel de riesgos de suministro" },
+                      { type: "Action.Submit", title: "✅ Pendientes de aprobar", style: "positive", data: "¿Qué pedidos tengo pendientes de aprobar?" }
+                    ]
+                  },
+                  {
+                    type: "ActionSet",
+                    actions: [
+                      { type: "Action.Submit", title: "📊 Estado de un programa", data: "Quiero elegir un programa para ver su estado" },
+                      { type: "Action.Submit", title: "🧾 Facturas bloqueadas", data: "¿Qué facturas están bloqueadas?" }
+                    ]
+                  }
+                ]
+              }

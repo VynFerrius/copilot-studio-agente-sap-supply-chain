@@ -1,0 +1,104 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta de CONFIRMACIÓN antes de enviar una reclamación de entrega a un proveedor en SAP. Úsalo SIEMPRE que el usuario quiera reclamar, presionar o pedir fecha a un proveedor, DESPUÉS de llamar a 'Consultar detalle de un pedido' y ANTES de llamar a 'Reclamar al proveedor en SAP'."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido.
+  - kind: AutomaticTaskInput
+    propertyName: Descripcion
+    description: Descripción del pedido.
+  - kind: AutomaticTaskInput
+    propertyName: Proveedor
+    description: Nombre del proveedor.
+  - kind: AutomaticTaskInput
+    propertyName: Contacto
+    description: Correo de contacto del proveedor (campo contactoProveedor).
+  - kind: AutomaticTaskInput
+    propertyName: DiasRetraso
+    description: Días de retraso.
+  - kind: AutomaticTaskInput
+    propertyName: Hito
+    description: "Hito afectado y su fecha en dd/mm/aaaa, p. ej. 'Entrega del lote 3 de LRUs reparadas (22/12/2026)'."
+  - kind: AutomaticTaskInput
+    propertyName: UltimaReclamacion
+    description: Última reclamación (campo ultimaReclamacion).
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Confirmar reclamación
+    triggerQueries:
+      - Quiero reclamar al proveedor del pedido
+      - Reclama al proveedor
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaReclamacion
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", style: "warning", bleed: true,
+                    items: [
+                      { type: "TextBlock", text: "📣 RECLAMACIÓN AL PROVEEDOR", weight: "Bolder", size: "Medium", wrap: true },
+                      { type: "TextBlock", spacing: "None", wrap: true, text: Topic.Proveedor & " · " & Topic.Contacto }
+                    ]
+                  },
+                  {
+                    type: "FactSet",
+                    facts: [
+                      { title: "Pedido", value: Topic.Pedido & " · " & Topic.Descripcion },
+                      { title: "Retraso", value: If(Topic.DiasRetraso > 0, "+" & Text(Topic.DiasRetraso) & " días", "Sin retraso declarado") },
+                      { title: "Hito", value: Topic.Hito },
+                      { title: "Última reclamación", value: Topic.UltimaReclamacion }
+                    ]
+                  },
+                  {
+                    type: "Container", style: "emphasis",
+                    items: [
+                      { type: "TextBlock", text: "✉️ Texto que se enviará", isSubtle: true, size: "Small", weight: "Bolder" },
+                      { type: "TextBlock", wrap: true,
+                        text: "Les reclamamos confirmación urgente de la fecha de entrega del pedido " & Topic.Pedido & " (" & Topic.Descripcion & "). El retraso compromete el hito " & Topic.Hito & ". Rogamos plan de recuperación en un máximo de 48 horas, conforme a las condiciones del pedido." }
+                    ]
+                  },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "📨 Enviar reclamación", style: "destructive", data: "Sí, envía la reclamación del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Cancelar", data: "Cancela, no reclames el pedido " & Topic.Pedido }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Descripcion:
+      displayName: Descripcion
+      type: String
+    Proveedor:
+      displayName: Proveedor
+      type: String
+    Contacto:
+      displayName: Contacto
+      type: String
+    DiasRetraso:
+      displayName: DiasRetraso
+      type: Number
+    Hito:
+      displayName: Hito
+      type: String
+    UltimaReclamacion:
+      displayName: UltimaReclamacion
+      type: String

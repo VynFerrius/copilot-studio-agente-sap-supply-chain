@@ -1,0 +1,44 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra una tarjeta con un botón por programa para que el usuario elija cuál revisar. Úsalo cuando el usuario quiera ver el estado de un programa pero no diga cuál."
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Elegir programa
+    triggerQueries:
+      - Quiero elegir un programa para ver su estado
+      - Estado de un programa
+      - Ver programas
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaElegirPrograma
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  { type: "TextBlock", text: "📊 ¿Qué programa quieres revisar?", weight: "Bolder", size: "Medium", wrap: true },
+                  { type: "TextBlock", text: "Leo el estado de suministro directamente de SAP.", isSubtle: true, spacing: "None", wrap: true },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "📡 Radar 3D LTR-25", data: "¿Cómo va el programa PRG-LTR25 (Radar 3D LTR-25)?" },
+                      { type: "Action.Submit", title: "✈️ NGWS · Sensores", data: "¿Cómo va el programa PRG-NGWS (NGWS - Pilar Sensores)?" },
+                      { type: "Action.Submit", title: "🛩️ UAV SIRIO", data: "¿Cómo va el programa PRG-SIRIO (UAV táctico SIRIO)?" }
+                    ]
+                  },
+                  {
+                    type: "ActionSet",
+                    actions: [
+                      { type: "Action.Submit", title: "🗼 Torre digital ATM", data: "¿Cómo va el programa PRG-ATMTWR (Torre digital ATM)?" },
+                      { type: "Action.Submit", title: "🔧 Halcón II · MRO", data: "¿Cómo va el programa PRG-HALCON (Halcón II - MRO aviónica)?" }
+                    ]
+                  }
+                ]
+              }

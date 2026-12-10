@@ -1,0 +1,15 @@
+---
+applications:
+  - name: sap-compras-demo
+    path: .
+    memory: 256M
+    disk_quota: 512M
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
+    random-route: true
+    env:
+      NODE_ENV: production
+      # Define el usuario técnico ANTES de arrancar (no lo guardes aquí):
+      # cf set-env sap-compras-demo CDS_CONFIG '{"requires":{"auth":{"users":{"copilot":{"password":"<tu-contraseña>"}}}}}'

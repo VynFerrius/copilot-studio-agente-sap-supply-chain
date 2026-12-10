@@ -1,0 +1,225 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la ficha (tarjeta adaptativa) con el DETALLE DE UN PEDIDO DE COMPRA SAP y botones para aprobar, rechazar, reclamar o buscar alternativa. Úsalo SIEMPRE que el usuario mencione un número de pedido (10 dígitos que empieza por 45) o pida ver un pedido, DESPUÉS de llamar a la herramienta 'Consultar detalle de un pedido'. Copia los valores tal como los devuelve la herramienta; las fechas en dd/mm/aaaa."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido (campo pedido).
+  - kind: AutomaticTaskInput
+    propertyName: Descripcion
+    description: Descripción del pedido (campo descripcion).
+  - kind: AutomaticTaskInput
+    propertyName: Estado
+    description: Estado del pedido (campo estado), literal.
+  - kind: AutomaticTaskInput
+    propertyName: Prioridad
+    description: Prioridad (campo prioridad).
+  - kind: AutomaticTaskInput
+    propertyName: Semaforo
+    description: Semáforo (Rojo, Ambar o Verde).
+  - kind: AutomaticTaskInput
+    propertyName: Importe
+    description: Importe en euros, número sin formato.
+  - kind: AutomaticTaskInput
+    propertyName: EntregaPrevista
+    description: Fecha de entrega prevista en dd/mm/aaaa.
+  - kind: AutomaticTaskInput
+    propertyName: EntregaEstimada
+    description: Fecha de entrega estimada en dd/mm/aaaa.
+  - kind: AutomaticTaskInput
+    propertyName: DiasRetraso
+    description: Días de retraso (campo diasRetraso).
+  - kind: AutomaticTaskInput
+    propertyName: ImpactoHito
+    description: "si si impactoHito es true, no en caso contrario."
+  - kind: AutomaticTaskInput
+    propertyName: Programa
+    description: Nombre del programa (campo nombrePrograma).
+  - kind: AutomaticTaskInput
+    propertyName: Hito
+    description: "Hito del programa y su fecha, p. ej. 'FAT del subsistema de antena (módulos T/R) · 20/01/2027'."
+  - kind: AutomaticTaskInput
+    propertyName: Proveedor
+    description: "Proveedor y país, p. ej. 'Microondas Avanzadas Tres Cantos S.L. (España)'."
+  - kind: AutomaticTaskInput
+    propertyName: RatingOTD
+    description: "Rating, OTD y riesgo del proveedor, p. ej. 'B · OTD 78 % · riesgo Alto'."
+  - kind: AutomaticTaskInput
+    propertyName: ControlExport
+    description: Control de exportación del proveedor (ITAR, UE Dual-Use o Ninguno).
+  - kind: AutomaticTaskInput
+    propertyName: Material
+    description: "Material, número de parte, criticidad y cantidad, p. ej. 'Módulo T/R banda S GaN 4 canales (TRM-S4-GAN-0450) · Crítica · 24 uds'."
+  - kind: AutomaticTaskInput
+    propertyName: Stock
+    description: "Stock actual frente a stock de seguridad, p. ej. '12 / 40'."
+  - kind: AutomaticTaskInput
+    propertyName: StockBajo
+    description: "si si el stock es menor que el stock de seguridad, no en caso contrario."
+  - kind: AutomaticTaskInput
+    propertyName: NivelAprobacion
+    description: Nivel de aprobación requerido (campo nivelAprobacion).
+  - kind: AutomaticTaskInput
+    propertyName: Facturas
+    description: Facturas del pedido (campo facturas), literal.
+  - kind: AutomaticTaskInput
+    propertyName: UltimaReclamacion
+    description: Última reclamación (campo ultimaReclamacion), literal.
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Detalle de pedido
+    triggerQueries:
+      - Enséñame el detalle del pedido
+      - Cómo va el pedido 4500018231
+      - Qué pasa con el pedido
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaDetalle
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", bleed: true,
+                    style: Switch(Topic.Semaforo, "Rojo", "attention", "Ambar", "warning", "good"),
+                    items: [
+                      { type: "ColumnSet", columns: [
+                        { type: "Column", width: "stretch", items: [
+                          { type: "TextBlock", text: "PEDIDO SAP " & Topic.Pedido, weight: "Bolder", size: "Medium", wrap: true },
+                          { type: "TextBlock", text: Topic.Descripcion, wrap: true, spacing: "None" }
+                        ] },
+                        { type: "Column", width: "auto", items: [
+                          { type: "TextBlock", text: Text(Topic.Importe, "#,##0", "es-ES") & " €", size: "Large", weight: "Bolder", horizontalAlignment: "Right" },
+                          { type: "TextBlock", text: Topic.Estado & " · " & Topic.Prioridad, horizontalAlignment: "Right", spacing: "None", weight: "Bolder", wrap: true }
+                        ] }
+                      ] }
+                    ]
+                  },
+                  {
+                    type: "TextBlock", wrap: true, color: "Attention", weight: "Bolder", isVisible: Lower(Topic.ImpactoHito) = "si",
+                    text: "⚠️ Llega el " & Topic.EntregaEstimada & " (+" & Text(Topic.DiasRetraso) & " días) y pone en riesgo el hito: " & Topic.Hito
+                  },
+                  {
+                    type: "ColumnSet",
+                    columns: [
+                      { type: "Column", width: "stretch", items: [
+                        { type: "TextBlock", text: "🏭 PROVEEDOR", isSubtle: true, size: "Small", weight: "Bolder" },
+                        { type: "TextBlock", text: Topic.Proveedor, weight: "Bolder", wrap: true, spacing: "None" },
+                        { type: "TextBlock", text: Topic.RatingOTD, wrap: true, spacing: "None" },
+                        { type: "TextBlock", text: If(Topic.ControlExport = "ITAR", "⛔ ITAR · requiere licencia DSP-5", "Export: " & Topic.ControlExport), wrap: true, spacing: "None",
+                          color: If(Topic.ControlExport = "ITAR", "Attention", "Default") }
+                      ] },
+                      { type: "Column", width: "stretch", items: [
+                        { type: "TextBlock", text: "📦 MATERIAL", isSubtle: true, size: "Small", weight: "Bolder" },
+                        { type: "TextBlock", text: Topic.Material, wrap: true, spacing: "None" },
+                        { type: "TextBlock", text: "Stock / seguridad: " & Topic.Stock & If(Lower(Topic.StockBajo) = "si", "  🔻 bajo mínimos", ""), wrap: true, spacing: "None",
+                          color: If(Lower(Topic.StockBajo) = "si", "Attention", "Default") }
+                      ] }
+                    ]
+                  },
+                  {
+                    type: "FactSet", separator: true,
+                    facts: [
+                      { title: "📅 Entrega prevista", value: Topic.EntregaPrevista },
+                      { title: "📅 Entrega estimada", value: Topic.EntregaEstimada & If(Topic.DiasRetraso > 0, "  (+" & Text(Topic.DiasRetraso) & " días)", "") },
+                      { title: "🎯 Programa", value: Topic.Programa },
+                      { title: "✍️ Aprobación", value: Topic.NivelAprobacion },
+                      { title: "🧾 Facturas", value: Topic.Facturas },
+                      { title: "📣 Reclamación", value: Topic.UltimaReclamacion }
+                    ]
+                  },
+                  {
+                    type: "ActionSet", spacing: "Medium", isVisible: Topic.Estado = "Pendiente aprobación",
+                    actions: [
+                      { type: "Action.Submit", title: "✅ Aprobar", style: "positive", data: "Quiero aprobar el pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "❌ Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & Topic.Pedido }
+                    ]
+                  },
+                  {
+                    type: "ActionSet", spacing: "Medium", isVisible: !(Topic.Estado in ["Pendiente aprobación", "Recibido", "Rechazado"]),
+                    actions: [
+                      { type: "Action.Submit", title: "📣 Reclamar al proveedor", style: "destructive", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "🔁 Buscar alternativa", style: "positive", data: "Busca un proveedor alternativo para el pedido " & Topic.Pedido }
+                    ]
+                  },
+                  {
+                    type: "ActionSet",
+                    actions: [ { type: "Action.Submit", title: "🚨 Volver al panel", data: "Enséñame el panel de riesgos de suministro" } ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Descripcion:
+      displayName: Descripcion
+      type: String
+    Estado:
+      displayName: Estado
+      type: String
+    Prioridad:
+      displayName: Prioridad
+      type: String
+    Semaforo:
+      displayName: Semaforo
+      type: String
+    Importe:
+      displayName: Importe
+      type: Number
+    EntregaPrevista:
+      displayName: EntregaPrevista
+      type: String
+    EntregaEstimada:
+      displayName: EntregaEstimada
+      type: String
+    DiasRetraso:
+      displayName: DiasRetraso
+      type: Number
+    ImpactoHito:
+      displayName: ImpactoHito
+      type: String
+    Programa:
+      displayName: Programa
+      type: String
+    Hito:
+      displayName: Hito
+      type: String
+    Proveedor:
+      displayName: Proveedor
+      type: String
+    RatingOTD:
+      displayName: RatingOTD
+      type: String
+    ControlExport:
+      displayName: ControlExport
+      type: String
+    Material:
+      displayName: Material
+      type: String
+    Stock:
+      displayName: Stock
+      type: String
+    StockBajo:
+      displayName: StockBajo
+      type: String
+    NivelAprobacion:
+      displayName: NivelAprobacion
+      type: String
+    Facturas:
+      displayName: Facturas
+      type: String
+    UltimaReclamacion:
+      displayName: UltimaReclamacion
+      type: String

@@ -1,0 +1,12 @@
+ID;nombre;pais;categoria;rating;otd;riesgo;controlExport;certificaciones;contacto
+PRV-1001;Microondas Avanzadas Tres Cantos S.L.;España;Módulos RF / T/R;B;78;Alto;UE Dual-Use;EN 9100, ISO 9001, PECAL 2110;pedidos@mat-tc.example.com
+PRV-1002;GaN Power Devices GmbH;Alemania;Semiconductores GaN;A;94;Bajo;UE Dual-Use;EN 9100, ISO 9001;orders@ganpower.example.de
+PRV-1003;RadHard Components Inc.;EE. UU.;FPGA y componentes rad-hard;B;81;Alto;ITAR;AS9100D, ITAR registered;sales@radhard.example.com
+PRV-1004;Aerocomposites Sevilla S.A.;España;Estructuras composite / radomos;A;92;Bajo;Ninguno;EN 9100, NADCAP;compras@aerocomp-sev.example.es
+PRV-1005;Precision Optics Toulouse SAS;Francia;Óptica EO/IR;A;89;Medio;UE Dual-Use;EN 9100;contact@po-toulouse.example.fr
+PRV-1006;Cableados Técnicos del Henares S.L.;España;Mazos de cables;B;84;Medio;Ninguno;EN 9100, IPC/WHMA-A-620;pedidos@cth.example.es
+PRV-1007;Tecnología Térmica Vasca S.A.;España;Refrigeración líquida;A;96;Bajo;Ninguno;EN 9100, ISO 14001;ventas@ttv.example.es
+PRV-1008;Northlink FPGA Systems Ltd.;Reino Unido;FPGA / placas de procesado;A;91;Bajo;UE Dual-Use;AS9100D;orders@northlink.example.co.uk
+PRV-1009;Mecanizados Aeronáuticos Getafe S.L.;España;Mecanizado de precisión;C;67;Alto;Ninguno;ISO 9001;oficina@mag.example.es
+PRV-1010;Baterías Litio Defensa S.L.;España;Baterías;B;83;Medio;Ninguno;EN 9100, MIL-PRF;comercial@bld.example.es
+PRV-1011;Iberia Microwave Solutions S.A.;España;Módulos RF / T/R;A;93;Bajo;UE Dual-Use;EN 9100, PECAL 2110;ofertas@ims.example.es

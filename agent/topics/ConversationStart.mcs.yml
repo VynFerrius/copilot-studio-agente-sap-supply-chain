@@ -1,0 +1,49 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: tarjetaBienvenida
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", style: "emphasis", bleed: true,
+                    items: [
+                      { type: "TextBlock", text: "🛡️ SUPPLY CHAIN DEFENSA", weight: "Bolder", size: "Large", color: "Accent", wrap: true },
+                      { type: "TextBlock", text: "Supply Chain de programas de Defensa · conectado a SAP en tiempo real", isSubtle: true, spacing: "None", wrap: true }
+                    ]
+                  },
+                  { type: "TextBlock", text: "Hola. Vigilo los pedidos críticos, los hitos de cada programa, las aprobaciones y las facturas en SAP. ¿Por dónde empezamos?", wrap: true },
+                  {
+                    type: "ColumnSet",
+                    columns: [
+                      { type: "Column", width: "stretch", items: [ { type: "TextBlock", text: "5", size: "ExtraLarge", weight: "Bolder", horizontalAlignment: "Center" }, { type: "TextBlock", text: "programas vigilados", isSubtle: true, horizontalAlignment: "Center", spacing: "None", wrap: true } ] },
+                      { type: "Column", width: "stretch", items: [ { type: "TextBlock", text: "11", size: "ExtraLarge", weight: "Bolder", horizontalAlignment: "Center" }, { type: "TextBlock", text: "proveedores homologados", isSubtle: true, horizontalAlignment: "Center", spacing: "None", wrap: true } ] },
+                      { type: "Column", width: "stretch", items: [ { type: "TextBlock", text: "24/7", size: "ExtraLarge", weight: "Bolder", horizontalAlignment: "Center", color: "Good" }, { type: "TextBlock", text: "lectura directa de SAP", isSubtle: true, horizontalAlignment: "Center", spacing: "None", wrap: true } ] }
+                    ]
+                  },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "🚨 Panel de riesgos", style: "destructive", data: "Enséñame el panel de riesgos de suministro" },
+                      { type: "Action.Submit", title: "✅ Pendientes de aprobar", style: "positive", data: "¿Qué pedidos tengo pendientes de aprobar?" }
+                    ]
+                  },
+                  {
+                    type: "ActionSet",
+                    actions: [
+                      { type: "Action.Submit", title: "📊 Estado de un programa", data: "Quiero elegir un programa para ver su estado" },
+                      { type: "Action.Submit", title: "🧾 Facturas bloqueadas", data: "¿Qué facturas están bloqueadas?" }
+                    ]
+                  }
+                ]
+              }

@@ -1,0 +1,75 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta OPERACIÓN CANCELADA cuando el usuario cancela o se echa atrás en una aprobación, un rechazo o una reclamación (por ejemplo: 'Cancela, no hagas nada con el pedido X', 'Cancela, no reclames el pedido X', 'mejor no', 'déjalo'). Úsalo SIEMPRE en ese caso y NO llames a ninguna herramienta de SAP."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido sobre el que se ha cancelado la operación. Vacío si no se sabe.
+  - kind: AutomaticTaskInput
+    propertyName: Operacion
+    description: "Operación cancelada: aprobación, rechazo o reclamación. Vacío si no se sabe."
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Operación cancelada
+    triggerQueries:
+      - Cancela, no hagas nada con el pedido
+      - Cancela, no reclames el pedido
+      - Cancela la operación
+      - Mejor no, déjalo
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaCancelada
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", bleed: true, style: "emphasis",
+                    items: [
+                      { type: "ColumnSet", columns: [
+                        { type: "Column", width: "auto", items: [ { type: "TextBlock", text: "🚫", size: "ExtraLarge" } ] },
+                        { type: "Column", width: "stretch", items: [
+                          { type: "TextBlock", text: "OPERACIÓN CANCELADA", weight: "Bolder", size: "Medium", wrap: true },
+                          { type: "TextBlock", spacing: "None", isSubtle: true, wrap: true,
+                            text: "No se ha registrado nada en SAP · " & Text(Now(), "dd/mm/yyyy hh:mm") }
+                        ] }
+                      ] }
+                    ]
+                  },
+                  {
+                    type: "FactSet",
+                    facts: [
+                      { title: "Operación", value: If(IsBlank(Topic.Operacion), "—", Topic.Operacion) },
+                      { title: "Pedido", value: If(IsBlank(Topic.Pedido), "—", Topic.Pedido) },
+                      { title: "Estado en SAP", value: "Sin cambios" }
+                    ]
+                  },
+                  { type: "TextBlock", wrap: true, isSubtle: true,
+                    text: "El pedido sigue exactamente como estaba. Puedes retomarlo cuando quieras." },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "🙏 Gracias", data: "Gracias" },
+                      { type: "Action.Submit", title: "▶️ Continuar", style: "positive", data: "Muéstrame el menú de opciones" }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Operacion:
+      displayName: Operacion
+      type: String

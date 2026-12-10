@@ -1,0 +1,131 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🔁 PLAN B DE SUMINISTRO",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Pedido 4500018231 · Módulo T/R banda S GaN 4 canales (TRM-S4-GAN-0450)",
+          "wrap": true,
+          "spacing": "None",
+          "isSubtle": true
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "style": "attention",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "ACTUAL",
+              "wrap": true,
+              "size": "Small",
+              "weight": "Bolder"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Microondas Avanzadas Tres Cantos S.L.",
+              "wrap": true,
+              "weight": "Bolder",
+              "spacing": "None"
+            },
+            {
+              "type": "TextBlock",
+              "text": "78 %",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "color": "Attention"
+            },
+            {
+              "type": "TextBlock",
+              "text": "entregas a tiempo (OTD)",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "size": "Small"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "style": "good",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "ALTERNATIVO HOMOLOGADO · RATING A",
+              "wrap": true,
+              "size": "Small",
+              "weight": "Bolder"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Iberia Microwave Solutions S.A.",
+              "wrap": true,
+              "weight": "Bolder",
+              "spacing": "None"
+            },
+            {
+              "type": "TextBlock",
+              "text": "93 %",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "color": "Good"
+            },
+            {
+              "type": "TextBlock",
+              "text": "entregas a tiempo (OTD)",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "size": "Small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🧠 Iberia Microwave Solutions S.A. (rating A, OTD 93 %) está homologado para este material. Ya existe el pedido de cobertura 4500018245 (153.600 €, entrega 2027-01-04) pendiente de aprobación: aprobarlo protege el hito.",
+          "wrap": true
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "aprobarCobertura",
+      "title": "✅ Aprobar pedido de cobertura 4500018245",
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "reclamar",
+      "title": "📣 Reclamar al actual"
+    }
+  ]
+}

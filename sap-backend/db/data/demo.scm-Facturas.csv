@@ -1,0 +1,6 @@
+ID;pedido_ID;proveedor_ID;fechaFactura;vencimiento;importe;moneda;estado;motivoBloqueo
+FV-2026-08812;4500018120;PRV-1004;2026-11-18;2027-01-17;186000;EUR;Conciliada;
+FV-2026-08841;4500018150;PRV-1002;2026-11-25;2027-01-24;335200;EUR;Bloqueada - discrepancia de precio;Precio facturado 419 €/ud frente a 410 €/ud del pedido (+7.200 €, +2,2 %). Tolerancia máxima permitida: 1 %.
+FV-2026-08857;4500018199;PRV-1005;2026-12-02;2027-01-31;412000;EUR;Pendiente - anticipo 50 %;
+FV-2026-08860;4500018188;PRV-1008;2026-12-03;2027-02-01;88800;EUR;Bloqueada - cantidad;Se facturan 6 uds pero no existe entrada de mercancía registrada (0 uds recibidas).
+FV-2026-08790;4500018222;PRV-1008;2026-11-10;2027-01-09;124800;EUR;Pagada;

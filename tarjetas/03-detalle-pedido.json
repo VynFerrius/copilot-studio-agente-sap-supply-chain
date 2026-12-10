@@ -1,0 +1,205 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "style": "attention",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "PEDIDO SAP 4500018231",
+                  "wrap": true,
+                  "weight": "Bolder",
+                  "size": "Medium"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "24 módulos T/R banda S para la antena del LTR-25",
+                  "wrap": true,
+                  "spacing": "None"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "444.000 €",
+                  "wrap": true,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "horizontalAlignment": "Right"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Retrasado · Urgente",
+                  "wrap": true,
+                  "horizontalAlignment": "Right",
+                  "spacing": "None",
+                  "weight": "Bolder"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "isVisible": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "⚠️ Llega el 26/01/2027 (+42 días) y pone en riesgo el hito 'FAT del subsistema de antena (módulos T/R)' del 20/01/2027",
+          "wrap": true,
+          "color": "Attention",
+          "weight": "Bolder"
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "🏭 PROVEEDOR",
+              "wrap": true,
+              "isSubtle": true,
+              "size": "Small",
+              "weight": "Bolder"
+            },
+            {
+              "type": "FactSet",
+              "facts": [
+                {
+                  "title": "Nombre",
+                  "value": "Microondas Avanzadas Tres Cantos S.L."
+                },
+                {
+                  "title": "País",
+                  "value": "España"
+                },
+                {
+                  "title": "Rating / OTD",
+                  "value": "B / 78 %"
+                },
+                {
+                  "title": "Riesgo",
+                  "value": "Alto"
+                },
+                {
+                  "title": "Export control",
+                  "value": "UE Dual-Use"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "📦 MATERIAL",
+              "wrap": true,
+              "isSubtle": true,
+              "size": "Small",
+              "weight": "Bolder"
+            },
+            {
+              "type": "FactSet",
+              "facts": [
+                {
+                  "title": "Material",
+                  "value": "Módulo T/R banda S GaN 4 canales"
+                },
+                {
+                  "title": "Nº parte",
+                  "value": "TRM-S4-GAN-0450"
+                },
+                {
+                  "title": "Criticidad",
+                  "value": "Crítica"
+                },
+                {
+                  "title": "Cantidad",
+                  "value": "24 uds"
+                },
+                {
+                  "title": "Stock / seguridad",
+                  "value": "12 / 40  🔻"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "separator": true,
+      "facts": [
+        {
+          "title": "📅 Entrega prevista",
+          "value": "15/12/2026"
+        },
+        {
+          "title": "📅 Entrega estimada",
+          "value": "26/01/2027  (+42 días)"
+        },
+        {
+          "title": "🎯 Programa",
+          "value": "Radar 3D LTR-25 (vigilancia aérea)"
+        },
+        {
+          "title": "✍️ Nivel de aprobación",
+          "value": "Director/a de Programa"
+        },
+        {
+          "title": "🧾 Facturas",
+          "value": "Sin facturas"
+        },
+        {
+          "title": "📣 Última reclamación",
+          "value": "2026-11-28 - El proveedor comunica falta de obleas GaN en su fab. Nueva ETA: 26/01/2027 (42 días de retraso)."
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "reclamar",
+      "title": "📣 Reclamar al proveedor",
+      "style": "destructive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "alternativa",
+      "title": "🔁 Buscar alternativa",
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Volver al panel"
+    }
+  ]
+}

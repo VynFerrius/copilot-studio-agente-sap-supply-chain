@@ -1,0 +1,6 @@
+ID;nombre;cliente;area;responsable;proximoHito;fechaHito;presupuesto;comprometido;moneda
+PRG-LTR25;Radar 3D LTR-25 (vigilancia aérea);Organismo de Defensa - Fuerza Aérea (ficticio);Defensa;Marta Ibarra Soler;FAT del subsistema de antena (módulos T/R);2027-01-20;48000000;31250000;EUR
+PRG-NGWS;NGWS - Pilar Sensores (demostrador AESA);Programa multinacional (ficticio);Defensa;Javier Ortega Llano;Entrega del demostrador de antena AESA a integración;2027-02-15;125000000;64800000;EUR
+PRG-SIRIO;UAV táctico SIRIO - carga de pago EO/IR;Organismo de Defensa - Fuerza Terrestre (ficticio);Defensa;Lucía Ferrer Campos;Vuelo de calificación de la carga de pago;2027-01-10;22500000;17900000;EUR
+PRG-ATMTWR;Torre digital ATM - Aeropuerto regional;Proveedor de navegación aérea (ficticio);Transporte y Tráfico;Andrés Molina Rey;Puesta en servicio operativa (SAT);2027-03-02;9800000;6100000;EUR
+PRG-HALCON;Halcón II - Soporte MRO aviónica;Organismo de Defensa - Fuerza Aérea (ficticio);Defensa;Carmen Vidal Ruiz;Entrega del lote 3 de LRUs reparadas;2026-12-22;15400000;12950000;EUR

@@ -1,0 +1,130 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🛡️ SUPPLY CHAIN DEFENSA",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Large",
+          "color": "Accent"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Supply Chain de Programas de Defensa · conectado a SAP en tiempo real",
+          "wrap": true,
+          "isSubtle": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Hola, Marta Ibarra Soler. Vigilo tus pedidos críticos, hitos de programa, aprobaciones y facturas. ¿Por dónde empezamos?",
+      "wrap": true
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "5",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "programas vigilados",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "11",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "proveedores homologados",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "24/7",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "color": "Good"
+            },
+            {
+              "type": "TextBlock",
+              "text": "lectura directa de SAP",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Panel de riesgos",
+      "style": "destructive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "pendientes",
+      "title": "✅ Pendientes de aprobar",
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "programa",
+      "title": "📊 Estado de un programa"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "facturas",
+      "title": "🧾 Facturas bloqueadas"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta CONFIRMAR APROBACIÓN de un pedido SAP. Úsalo SOLO cuando el usuario pida APROBAR un pedido ('Quiero aprobar el pedido X'), DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Aprobar pedido en SAP'. Nunca lo uses para rechazos: para rechazar existe el tema 'Confirmar rechazo'."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido que el usuario ha pedido APROBAR en su último mensaje (no uses pedidos de mensajes anteriores).
+  - kind: AutomaticTaskInput
+    propertyName: Descripcion
+    description: Descripción del pedido.
+  - kind: AutomaticTaskInput
+    propertyName: Proveedor
+    description: Nombre del proveedor.
+  - kind: AutomaticTaskInput
+    propertyName: ControlExport
+    description: Control de exportación del proveedor (ITAR, UE Dual-Use o Ninguno).
+  - kind: AutomaticTaskInput
+    propertyName: Programa
+    description: Nombre del programa.
+  - kind: AutomaticTaskInput
+    propertyName: Importe
+    description: Importe en euros, número sin formato.
+  - kind: AutomaticTaskInput
+    propertyName: Entrega
+    description: Fecha de entrega prevista en dd/mm/aaaa.
+  - kind: AutomaticTaskInput
+    propertyName: NivelAprobacion
+    description: Nivel de aprobación requerido.
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Confirmar aprobación
+    triggerQueries:
+      - Quiero aprobar el pedido
+      - Aprueba el pedido
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaConfirmacion
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", bleed: true, style: "good",
+                    items: [
+                      { type: "TextBlock", weight: "Bolder", size: "Medium", wrap: true, text: "✍️ CONFIRMAR APROBACIÓN" },
+                      { type: "TextBlock", spacing: "None", wrap: true, text: "La operación se registrará en SAP a tu nombre." }
+                    ]
+                  },
+                  {
+                    type: "FactSet",
+                    facts: [
+                      { title: "Pedido", value: Topic.Pedido },
+                      { title: "Descripción", value: Topic.Descripcion },
+                      { title: "Proveedor", value: Topic.Proveedor & If(Topic.ControlExport = "ITAR", "  ⛔ ITAR", "") },
+                      { title: "Programa", value: Topic.Programa },
+                      { title: "Importe", value: Text(Topic.Importe, "#,##0", "es-ES") & " €" },
+                      { title: "Entrega", value: Topic.Entrega },
+                      { title: "Nivel requerido", value: Topic.NivelAprobacion }
+                    ]
+                  },
+                  {
+                    type: "TextBlock", wrap: true, color: "Warning", isVisible: Topic.ControlExport = "ITAR",
+                    text: "⚠️ Proveedor sujeto a ITAR: SAP exigirá la licencia DSP-5 validada por Trade Compliance."
+                  },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", style: "positive", title: "✅ Confirmar aprobación", data: "Sí, confirmo: aprueba el pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "Cancelar", data: "Cancela, no hagas nada con el pedido " & Topic.Pedido }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Descripcion:
+      displayName: Descripcion
+      type: String
+    Proveedor:
+      displayName: Proveedor
+      type: String
+    ControlExport:
+      displayName: ControlExport
+      type: String
+    Programa:
+      displayName: Programa
+      type: String
+    Importe:
+      displayName: Importe
+      type: Number
+    Entrega:
+      displayName: Entrega
+      type: String
+    NivelAprobacion:
+      displayName: NivelAprobacion
+      type: String

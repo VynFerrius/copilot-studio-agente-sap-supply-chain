@@ -1,0 +1,85 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "style": "good",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "✍️ CONFIRMAR APROBACIÓN",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Esta acción se registrará en SAP a tu nombre.",
+          "wrap": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Pedido",
+          "value": "4500018245"
+        },
+        {
+          "title": "Descripción",
+          "value": "8 módulos T/R banda S de cobertura del pedido 4500018231 (proveedor alternativo)"
+        },
+        {
+          "title": "Proveedor",
+          "value": "Iberia Microwave Solutions S.A."
+        },
+        {
+          "title": "Programa",
+          "value": "Radar 3D LTR-25 (vigilancia aérea)"
+        },
+        {
+          "title": "Importe",
+          "value": "153.600 €"
+        },
+        {
+          "title": "Entrega",
+          "value": "04/01/2027"
+        },
+        {
+          "title": "Nivel requerido",
+          "value": "Director/a de Programa"
+        },
+        {
+          "title": "Aprobador",
+          "value": "Marta Ibarra Soler"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "comentario",
+      "isMultiline": true,
+      "label": "Comentario (opcional)",
+      "placeholder": "Ej.: Cobertura para proteger la FAT del LTR-25"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "confirmar",
+      "title": "✅ Confirmar aprobación",
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "cancelar",
+      "title": "Cancelar",
+      "associatedInputs": "none"
+    }
+  ]
+}

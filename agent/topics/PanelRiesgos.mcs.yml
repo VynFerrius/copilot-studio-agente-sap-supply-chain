@@ -1,0 +1,101 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta adaptativa del PANEL DE RIESGOS DE SUMINISTRO. Úsalo SIEMPRE que el usuario pregunte qué va mal, qué está en riesgo, qué pedidos llegan tarde, qué está en rojo o qué debería preocuparle hoy, DESPUÉS de llamar a la herramienta 'Consultar panel de riesgos de suministro'. Rellena la entrada Riesgos con TODOS los pedidos que devuelve la herramienta, en el mismo orden."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Riesgos
+    description: "Pedidos devueltos por 'Consultar panel de riesgos de suministro', en el mismo orden, separados por ';'. Cada pedido con el formato 'pedido|descripcion|nombrePrograma|proveedor|diasRetraso|fechaEntregaEstimada en dd/mm/aaaa|hito|fechaHito en dd/mm/aaaa|importe sin formato|semaforo (Rojo o Ambar)|impactoHito (si o no)|estado'. Ejemplo: '4500018231|24 módulos T/R banda S para la antena del LTR-25|Radar 3D LTR-25 (vigilancia aérea)|Microondas Avanzadas Tres Cantos S.L.|42|26/01/2027|FAT del subsistema de antena (módulos T/R)|20/01/2027|444000|Rojo|si|Retrasado'. No uses el carácter | ni ; dentro de los textos."
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Panel de riesgos
+    triggerQueries:
+      - Panel de riesgos
+      - Qué me debería preocupar hoy
+      - Qué pedidos van con retraso
+      - Qué está en rojo
+
+  actions:
+    - kind: SetVariable
+      id: setFilas
+      variable: Topic.Filas
+      value: |-
+        =ForAll(Split(Topic.Riesgos, ";"),
+          {
+            pedido: Trim(Index(Split(Value, "|"), 1).Value),
+            descripcion: Index(Split(Value, "|"), 2).Value,
+            programa: Index(Split(Value, "|"), 3).Value,
+            proveedor: Index(Split(Value, "|"), 4).Value,
+            dias: Value(Index(Split(Value, "|"), 5).Value),
+            llegada: Index(Split(Value, "|"), 6).Value,
+            hito: Index(Split(Value, "|"), 7).Value,
+            fechaHito: Index(Split(Value, "|"), 8).Value,
+            importe: Value(Index(Split(Value, "|"), 9).Value),
+            semaforo: Trim(Index(Split(Value, "|"), 10).Value),
+            impacto: Lower(Trim(Index(Split(Value, "|"), 11).Value)) = "si",
+            estado: Index(Split(Value, "|"), 12).Value
+          })
+
+    - kind: SendActivity
+      id: tarjetaPanel
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", style: "emphasis", bleed: true,
+                    items: [
+                      { type: "TextBlock", text: "🚨 PANEL DE RIESGOS DE SUMINISTRO", weight: "Bolder", size: "Medium", wrap: true },
+                      { type: "TextBlock", spacing: "None", wrap: true, color: "Attention", weight: "Bolder",
+                        text: CountRows(Filter(Topic.Filas, semaforo = "Rojo")) & " pedidos en ROJO · " & Text(Sum(Filter(Topic.Filas, semaforo = "Rojo"), importe), "#,##0", "es-ES") & " € con impacto en hitos" },
+                      { type: "TextBlock", spacing: "None", isSubtle: true, wrap: true, text: "Fuente: SAP · " & Text(Now(), "dd/mm/yyyy hh:mm") }
+                    ]
+                  },
+                  {
+                    type: "Container",
+                    items: ForAll(Topic.Filas,
+                      {
+                        type: "Container", separator: true, spacing: "Medium",
+                        items: [
+                          {
+                            type: "ColumnSet",
+                            columns: [
+                              { type: "Column", width: "auto", verticalContentAlignment: "Center",
+                                items: [ { type: "TextBlock", size: "ExtraLarge", text: If(semaforo = "Rojo", "🔴", "🟠") } ] },
+                              { type: "Column", width: "stretch",
+                                items: [
+                                  { type: "TextBlock", weight: "Bolder", wrap: true, text: pedido & " · " & descripcion },
+                                  { type: "TextBlock", spacing: "None", isSubtle: true, wrap: true, text: programa & " · " & proveedor },
+                                  { type: "TextBlock", spacing: "Small", wrap: true, color: If(semaforo = "Rojo", "Attention", "Warning"),
+                                    text: If(dias > 0, "+" & dias & " días · llega el " & llegada, estado) & If(impacto, " · ⚠️ Hito '" & hito & "' el " & fechaHito, "") }
+                                ] },
+                              { type: "Column", width: "auto", verticalContentAlignment: "Center",
+                                items: [ { type: "TextBlock", weight: "Bolder", horizontalAlignment: "Right", text: Text(importe, "#,##0", "es-ES") & " €" } ] }
+                            ]
+                          },
+                          { type: "ActionSet", actions: [ { type: "Action.Submit", title: "🔎 Ver detalle", data: "Enséñame el detalle del pedido " & pedido } ] }
+                        ]
+                      })
+                  },
+                  {
+                    type: "ActionSet", separator: true, spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", title: "✅ Pendientes de aprobar", data: "¿Qué pedidos tengo pendientes de aprobar?" },
+                      { type: "Action.Submit", title: "📊 Estado de un programa", data: "Quiero elegir un programa para ver su estado" }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Riesgos:
+      displayName: Riesgos
+      type: String

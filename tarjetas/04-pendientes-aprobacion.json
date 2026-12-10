@@ -1,0 +1,372 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "✅ PENDIENTES DE APROBACIÓN",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+        },
+        {
+          "type": "TextBlock",
+          "text": "4 pedidos · 638.900 € esperando tu decisión",
+          "wrap": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "items": [
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018252 · 12 FPGA rad-tolerant para el procesador del demostrador AESA",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "RadHard Components Inc. · PRG-NGWS · Solicita: Javier Ortega Llano",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "⛔ ITAR · requiere licencia DSP-5 · Nivel: Trade Compliance (ITAR) + Director/a de Programa",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "size": "Small",
+                      "color": "Attention"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "286.800 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "size": "Medium",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "aprobar",
+                  "title": "✅ Aprobar",
+                  "style": "positive",
+                  "data": {
+                    "pedido": "4500018252"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "rechazar",
+                  "title": "❌ Rechazar",
+                  "style": "destructive",
+                  "data": {
+                    "pedido": "4500018252"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Revisar",
+                  "data": {
+                    "pedido": "4500018252"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018245 · 8 módulos T/R banda S de cobertura del pedido 4500018231 (proveedor alternativo)",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Iberia Microwave Solutions S.A. · PRG-LTR25 · Solicita: Marta Ibarra Soler",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "⚡ URGENTE · Nivel: Director/a de Programa",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "size": "Small",
+                      "color": "Accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "153.600 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "size": "Medium",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "aprobar",
+                  "title": "✅ Aprobar",
+                  "style": "positive",
+                  "data": {
+                    "pedido": "4500018245"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "rechazar",
+                  "title": "❌ Rechazar",
+                  "style": "destructive",
+                  "data": {
+                    "pedido": "4500018245"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Revisar",
+                  "data": {
+                    "pedido": "4500018245"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018260 · 20 baterías Li-ion 28 V de repuesto para la fase de despliegue (posterior al hito)",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Baterías Litio Defensa S.L. · PRG-SIRIO · Solicita: Lucía Ferrer Campos",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Nivel: Responsable de Compras",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "size": "Small",
+                      "color": "Accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "128.000 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "size": "Medium",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "aprobar",
+                  "title": "✅ Aprobar",
+                  "style": "positive",
+                  "data": {
+                    "pedido": "4500018260"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "rechazar",
+                  "title": "❌ Rechazar",
+                  "style": "destructive",
+                  "data": {
+                    "pedido": "4500018260"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Revisar",
+                  "data": {
+                    "pedido": "4500018260"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018266 · 30 mazos de cables antena-procesador",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Cableados Técnicos del Henares S.L. · PRG-LTR25 · Solicita: Marta Ibarra Soler",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Nivel: Responsable de Compras",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "size": "Small",
+                      "color": "Accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "70.500 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "size": "Medium",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "aprobar",
+                  "title": "✅ Aprobar",
+                  "style": "positive",
+                  "data": {
+                    "pedido": "4500018266"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "rechazar",
+                  "title": "❌ Rechazar",
+                  "style": "destructive",
+                  "data": {
+                    "pedido": "4500018266"
+                  }
+                },
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Revisar",
+                  "data": {
+                    "pedido": "4500018266"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

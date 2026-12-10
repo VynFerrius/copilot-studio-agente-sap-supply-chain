@@ -1,0 +1,771 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SAP Compras Defensa (demo)",
+    "version": "1.0.0",
+    "description": "API OData V4 de SAP (CAP en SAP BTP) con datos ficticios de compras de componentes críticos para programas de Defensa: riesgos de suministro, pedidos, aprobaciones, proveedores y facturas."
+  },
+  "host": "TU-APP.cfapps.us10-001.hana.ondemand.com",
+  "basePath": "/odata/v4/compras",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "basic_auth": {
+      "type": "basic"
+    }
+  },
+  "security": [
+    {
+      "basic_auth": []
+    }
+  ],
+  "paths": {
+    "/panelRiesgos": {
+      "get": {
+        "operationId": "ConsultarPanelRiesgos",
+        "summary": "Consultar panel de riesgos de suministro",
+        "description": "Devuelve los pedidos abiertos en semáforo rojo o ámbar (retrasos, impacto en hitos de programa, pendientes urgentes), ordenados por gravedad.",
+        "responses": {
+          "200": {
+            "description": "Pedidos en riesgo",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/RiesgoPedido"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidosPendientes": {
+      "get": {
+        "operationId": "ConsultarPedidosPendientes",
+        "summary": "Consultar pedidos pendientes de aprobación",
+        "description": "Lista los pedidos de compra en estado Pendiente aprobación con su importe, proveedor, control de exportación y nivel de aprobación requerido.",
+        "responses": {
+          "200": {
+            "description": "Pedidos pendientes",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/PendienteAprobacion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/facturasBloqueadas": {
+      "get": {
+        "operationId": "ConsultarFacturasBloqueadas",
+        "summary": "Consultar facturas bloqueadas",
+        "description": "Lista las facturas de proveedor bloqueadas para pago por discrepancias de precio o cantidad (conciliación a tres bandas).",
+        "responses": {
+          "200": {
+            "description": "Facturas bloqueadas",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/FacturaBloqueada"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resumenPrograma": {
+      "get": {
+        "operationId": "ConsultarResumenPrograma",
+        "summary": "Consultar resumen de un programa",
+        "description": "Devuelve el estado de suministro de un programa: próximo hito, días hasta el hito, presupuesto comprometido, pedidos retrasados, pendientes de aprobación, facturas bloqueadas, semáforo y diagnóstico.",
+        "parameters": [
+          {
+            "name": "programa",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Código de programa",
+            "description": "Código del programa: PRG-LTR25 (radar LTR-25), PRG-NGWS (sensores NGWS), PRG-SIRIO (UAV SIRIO), PRG-ATMTWR (torre digital ATM), PRG-HALCON (MRO Halcón II).",
+            "enum": [
+              "PRG-LTR25",
+              "PRG-NGWS",
+              "PRG-SIRIO",
+              "PRG-ATMTWR",
+              "PRG-HALCON"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resumen del programa",
+            "schema": {
+              "$ref": "#/definitions/ResumenPrograma"
+            }
+          }
+        }
+      }
+    },
+    "/detallePedido": {
+      "post": {
+        "operationId": "ConsultarDetallePedido",
+        "summary": "Consultar detalle de un pedido",
+        "description": "Devuelve toda la información de un pedido de compra SAP: estado, fechas, retraso, impacto en hito, proveedor (rating, OTD, control de exportación), material, stock, facturas y última reclamación.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "pedido"
+              ],
+              "properties": {
+                "pedido": {
+                  "type": "string",
+                  "description": "Número de pedido de compra SAP de 10 dígitos, p. ej. 4500018231"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle del pedido",
+            "schema": {
+              "$ref": "#/definitions/DetallePedido"
+            }
+          }
+        }
+      }
+    },
+    "/proveedorAlternativo": {
+      "post": {
+        "operationId": "BuscarProveedorAlternativo",
+        "summary": "Buscar proveedor alternativo",
+        "description": "Para un pedido retrasado, indica si hay un proveedor alternativo homologado para el material, su rating y OTD, y si ya existe un pedido de cobertura.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "pedido"
+              ],
+              "properties": {
+                "pedido": {
+                  "type": "string",
+                  "description": "Número de pedido de compra SAP de 10 dígitos, p. ej. 4500018231"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alternativa de suministro",
+            "schema": {
+              "$ref": "#/definitions/Alternativa"
+            }
+          }
+        }
+      }
+    },
+    "/aprobarPedido": {
+      "post": {
+        "operationId": "AprobarPedido",
+        "summary": "Aprobar pedido de compra",
+        "description": "Aprueba en SAP un pedido en estado Pendiente aprobación. SAP bloquea la aprobación si el proveedor está sujeto a ITAR o si el importe supera 500.000 € (Comité). Usar solo tras confirmación explícita del usuario.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "pedido"
+              ],
+              "properties": {
+                "pedido": {
+                  "type": "string",
+                  "description": "Número de pedido de compra SAP de 10 dígitos, p. ej. 4500018231"
+                },
+                "comentario": {
+                  "type": "string",
+                  "description": "Comentario de aprobación"
+                },
+                "aprobador": {
+                  "type": "string",
+                  "description": "Nombre de la persona que aprueba"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación",
+            "schema": {
+              "$ref": "#/definitions/Resultado"
+            }
+          }
+        }
+      }
+    },
+    "/rechazarPedido": {
+      "post": {
+        "operationId": "RechazarPedido",
+        "summary": "Rechazar pedido de compra",
+        "description": "Rechaza en SAP un pedido en estado Pendiente aprobación. El motivo es obligatorio. Usar solo tras confirmación explícita del usuario.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "pedido",
+                "motivo"
+              ],
+              "properties": {
+                "pedido": {
+                  "type": "string",
+                  "description": "Número de pedido de compra SAP de 10 dígitos, p. ej. 4500018231"
+                },
+                "motivo": {
+                  "type": "string",
+                  "description": "Motivo del rechazo"
+                },
+                "aprobador": {
+                  "type": "string",
+                  "description": "Nombre de la persona que rechaza"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación",
+            "schema": {
+              "$ref": "#/definitions/Resultado"
+            }
+          }
+        }
+      }
+    },
+    "/reclamarProveedor": {
+      "post": {
+        "operationId": "ReclamarProveedor",
+        "summary": "Reclamar entrega al proveedor",
+        "description": "Registra en SAP una reclamación de fecha de entrega para un pedido en curso o retrasado y la envía al proveedor.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "pedido"
+              ],
+              "properties": {
+                "pedido": {
+                  "type": "string",
+                  "description": "Número de pedido de compra SAP de 10 dígitos, p. ej. 4500018231"
+                },
+                "mensaje": {
+                  "type": "string",
+                  "description": "Texto de la reclamación (opcional; si se omite se genera uno estándar)"
+                },
+                "solicitante": {
+                  "type": "string",
+                  "description": "Nombre de quien reclama"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la operación",
+            "schema": {
+              "$ref": "#/definitions/Resultado"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Resultado": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "true si la operación se ha realizado"
+        },
+        "pedido": {
+          "type": "string",
+          "description": "Pedido"
+        },
+        "estado": {
+          "type": "string",
+          "description": "Estado resultante"
+        },
+        "mensaje": {
+          "type": "string",
+          "description": "Mensaje para el usuario"
+        },
+        "siguientePaso": {
+          "type": "string",
+          "description": "Siguiente paso recomendado"
+        }
+      }
+    },
+    "RiesgoPedido": {
+      "type": "object",
+      "properties": {
+        "pedido": {
+          "type": "string",
+          "description": "Pedido"
+        },
+        "programa": {
+          "type": "string",
+          "description": "Código de programa"
+        },
+        "nombrePrograma": {
+          "type": "string",
+          "description": "Programa"
+        },
+        "proveedor": {
+          "type": "string",
+          "description": "Proveedor"
+        },
+        "descripcion": {
+          "type": "string",
+          "description": "Descripción"
+        },
+        "importe": {
+          "type": "number",
+          "description": "Importe EUR"
+        },
+        "estado": {
+          "type": "string",
+          "description": "Estado"
+        },
+        "diasRetraso": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Días de retraso"
+        },
+        "impactoHito": {
+          "type": "boolean",
+          "description": "Impacta en el próximo hito"
+        },
+        "semaforo": {
+          "type": "string",
+          "description": "Rojo / Ambar / Verde"
+        },
+        "hito": {
+          "type": "string",
+          "description": "Próximo hito"
+        },
+        "fechaHito": {
+          "type": "string",
+          "description": "Fecha del hito"
+        },
+        "fechaEntregaEstimada": {
+          "type": "string",
+          "description": "Fecha estimada de entrega"
+        }
+      }
+    },
+    "PendienteAprobacion": {
+      "type": "object",
+      "properties": {
+        "pedido": {
+          "type": "string",
+          "description": "Pedido"
+        },
+        "descripcion": {
+          "type": "string",
+          "description": "Descripción"
+        },
+        "proveedor": {
+          "type": "string",
+          "description": "Proveedor"
+        },
+        "programa": {
+          "type": "string",
+          "description": "Programa"
+        },
+        "importe": {
+          "type": "number",
+          "description": "Importe EUR"
+        },
+        "prioridad": {
+          "type": "string",
+          "description": "Prioridad"
+        },
+        "solicitante": {
+          "type": "string",
+          "description": "Solicitante"
+        },
+        "controlExport": {
+          "type": "string",
+          "description": "Control de exportación"
+        },
+        "nivelAprobacion": {
+          "type": "string",
+          "description": "Nivel de aprobación requerido"
+        }
+      }
+    },
+    "FacturaBloqueada": {
+      "type": "object",
+      "properties": {
+        "factura": {
+          "type": "string",
+          "description": "Factura"
+        },
+        "pedido": {
+          "type": "string",
+          "description": "Pedido"
+        },
+        "proveedor": {
+          "type": "string",
+          "description": "Proveedor"
+        },
+        "importe": {
+          "type": "number",
+          "description": "Importe EUR"
+        },
+        "vencimiento": {
+          "type": "string",
+          "description": "Vencimiento"
+        },
+        "estado": {
+          "type": "string",
+          "description": "Estado"
+        },
+        "motivoBloqueo": {
+          "type": "string",
+          "description": "Motivo del bloqueo"
+        }
+      }
+    },
+    "ResumenPrograma": {
+      "type": "object",
+      "properties": {
+        "programa": {
+          "type": "string",
+          "description": "Código"
+        },
+        "nombre": {
+          "type": "string",
+          "description": "Nombre"
+        },
+        "responsable": {
+          "type": "string",
+          "description": "Responsable"
+        },
+        "proximoHito": {
+          "type": "string",
+          "description": "Próximo hito"
+        },
+        "fechaHito": {
+          "type": "string",
+          "description": "Fecha del hito"
+        },
+        "diasHastaHito": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Días hasta el hito"
+        },
+        "presupuesto": {
+          "type": "number",
+          "description": "Presupuesto EUR"
+        },
+        "comprometido": {
+          "type": "number",
+          "description": "Comprometido EUR"
+        },
+        "porcentajeComprometido": {
+          "type": "integer",
+          "format": "int32",
+          "description": "% comprometido"
+        },
+        "pedidosAbiertos": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Pedidos abiertos"
+        },
+        "pedidosRetrasados": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Pedidos retrasados"
+        },
+        "pedidosPendientesAprobacion": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Pendientes de aprobación"
+        },
+        "importePendienteAprobacion": {
+          "type": "number",
+          "description": "Importe pendiente EUR"
+        },
+        "facturasBloqueadas": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Facturas bloqueadas"
+        },
+        "semaforo": {
+          "type": "string",
+          "description": "Rojo / Ambar / Verde"
+        },
+        "diagnostico": {
+          "type": "string",
+          "description": "Diagnóstico"
+        }
+      }
+    },
+    "Alternativa": {
+      "type": "object",
+      "properties": {
+        "pedido": {
+          "type": "string",
+          "description": "Pedido"
+        },
+        "material": {
+          "type": "string",
+          "description": "Material"
+        },
+        "proveedorActual": {
+          "type": "string",
+          "description": "Proveedor actual"
+        },
+        "otdActual": {
+          "type": "integer",
+          "format": "int32",
+          "description": "OTD % actual"
+        },
+        "proveedorAlternativo": {
+          "type": "string",
+          "description": "Proveedor alternativo"
+        },
+        "idProveedorAlternativo": {
+          "type": "string",
+          "description": "ID proveedor alternativo"
+        },
+        "otdAlternativo": {
+          "type": "integer",
+          "format": "int32",
+          "description": "OTD % alternativo"
+        },
+        "ratingAlternativo": {
+          "type": "string",
+          "description": "Rating alternativo"
+        },
+        "leadTimeDias": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Lead time días"
+        },
+        "hayAlternativa": {
+          "type": "boolean",
+          "description": "Existe alternativa"
+        },
+        "pedidoCobertura": {
+          "type": "string",
+          "description": "Pedido de cobertura pendiente con el proveedor alternativo, si existe"
+        },
+        "recomendacion": {
+          "type": "string",
+          "description": "Recomendación"
+        }
+      }
+    },
+    "DetallePedido": {
+      "type": "object",
+      "properties": {
+        "pedido": {
+          "type": "string",
+          "description": "pedido"
+        },
+        "descripcion": {
+          "type": "string",
+          "description": "descripcion"
+        },
+        "estado": {
+          "type": "string",
+          "description": "estado"
+        },
+        "prioridad": {
+          "type": "string",
+          "description": "prioridad"
+        },
+        "semaforo": {
+          "type": "string",
+          "description": "semaforo"
+        },
+        "moneda": {
+          "type": "string",
+          "description": "moneda"
+        },
+        "fechaPedido": {
+          "type": "string",
+          "description": "fechaPedido"
+        },
+        "fechaEntregaPrevista": {
+          "type": "string",
+          "description": "fechaEntregaPrevista"
+        },
+        "fechaEntregaEstimada": {
+          "type": "string",
+          "description": "fechaEntregaEstimada"
+        },
+        "solicitante": {
+          "type": "string",
+          "description": "solicitante"
+        },
+        "aprobador": {
+          "type": "string",
+          "description": "aprobador"
+        },
+        "comentarioAprobacion": {
+          "type": "string",
+          "description": "comentarioAprobacion"
+        },
+        "programa": {
+          "type": "string",
+          "description": "programa"
+        },
+        "nombrePrograma": {
+          "type": "string",
+          "description": "nombrePrograma"
+        },
+        "hito": {
+          "type": "string",
+          "description": "hito"
+        },
+        "fechaHito": {
+          "type": "string",
+          "description": "fechaHito"
+        },
+        "proveedor": {
+          "type": "string",
+          "description": "proveedor"
+        },
+        "paisProveedor": {
+          "type": "string",
+          "description": "paisProveedor"
+        },
+        "ratingProveedor": {
+          "type": "string",
+          "description": "ratingProveedor"
+        },
+        "riesgoProveedor": {
+          "type": "string",
+          "description": "riesgoProveedor"
+        },
+        "controlExport": {
+          "type": "string",
+          "description": "controlExport"
+        },
+        "contactoProveedor": {
+          "type": "string",
+          "description": "contactoProveedor"
+        },
+        "material": {
+          "type": "string",
+          "description": "material"
+        },
+        "numeroParte": {
+          "type": "string",
+          "description": "numeroParte"
+        },
+        "criticidad": {
+          "type": "string",
+          "description": "criticidad"
+        },
+        "facturas": {
+          "type": "string",
+          "description": "facturas"
+        },
+        "ultimaReclamacion": {
+          "type": "string",
+          "description": "ultimaReclamacion"
+        },
+        "nivelAprobacion": {
+          "type": "string",
+          "description": "nivelAprobacion"
+        },
+        "importe": {
+          "type": "number",
+          "description": "Importe EUR"
+        },
+        "precioUnitario": {
+          "type": "number",
+          "description": "Precio unitario EUR"
+        },
+        "diasRetraso": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Días de retraso"
+        },
+        "otdProveedor": {
+          "type": "integer",
+          "format": "int32",
+          "description": "OTD % proveedor"
+        },
+        "cantidad": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Cantidad"
+        },
+        "stock": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Stock actual"
+        },
+        "stockSeguridad": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Stock de seguridad"
+        },
+        "impactoHito": {
+          "type": "boolean",
+          "description": "Impacta en el hito"
+        }
+      }
+    }
+  }
+}

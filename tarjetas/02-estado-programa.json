@@ -1,0 +1,240 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "style": "attention",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🔴 RIESGO ALTO",
+          "wrap": true,
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Radar 3D LTR-25 (vigilancia aérea)",
+          "wrap": true,
+          "size": "Large",
+          "weight": "Bolder",
+          "spacing": "None"
+        },
+        {
+          "type": "TextBlock",
+          "text": "PRG-LTR25 · Responsable: Marta Ibarra Soler",
+          "wrap": true,
+          "isSubtle": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "PRÓXIMO HITO",
+              "wrap": true,
+              "isSubtle": true,
+              "size": "Small"
+            },
+            {
+              "type": "TextBlock",
+              "text": "FAT del subsistema de antena (módulos T/R)",
+              "wrap": true,
+              "weight": "Bolder",
+              "spacing": "None"
+            },
+            {
+              "type": "TextBlock",
+              "text": "20/01/2027",
+              "wrap": true,
+              "spacing": "None"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "42",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "color": "Default"
+            },
+            {
+              "type": "TextBlock",
+              "text": "días al hito",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Presupuesto comprometido: 65 %  (31.250.000 € de 48.000.000 €)",
+      "wrap": true,
+      "size": "Small"
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "65",
+          "minHeight": "10px",
+          "style": "accent",
+          "items": []
+        },
+        {
+          "type": "Column",
+          "width": "35",
+          "minHeight": "10px",
+          "style": "emphasis",
+          "items": []
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "separator": true,
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "4",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "abiertos",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "1",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "color": "Attention"
+            },
+            {
+              "type": "TextBlock",
+              "text": "retrasados",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "2",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "color": "Warning"
+            },
+            {
+              "type": "TextBlock",
+              "text": "por aprobar",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "0",
+              "wrap": true,
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "color": "Good"
+            },
+            {
+              "type": "TextBlock",
+              "text": "facturas bloq.",
+              "wrap": true,
+              "isSubtle": true,
+              "spacing": "None",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🧠 Diagnóstico: 1 pedido(s) ponen en riesgo el hito \"FAT del subsistema de antena (módulos T/R)\": 4500018231 (+42 días).",
+          "wrap": true
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Panel de riesgos"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "pendientes",
+      "title": "✅ Pendientes de aprobar"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "facturas",
+      "title": "🧾 Facturas bloqueadas"
+    }
+  ]
+}

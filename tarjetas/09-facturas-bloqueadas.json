@@ -1,0 +1,169 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🧾 FACTURAS BLOQUEADAS",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+        },
+        {
+          "type": "TextBlock",
+          "text": "2 facturas · 424.000 € retenidos",
+          "wrap": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "items": [
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "FV-2026-08841 · GaN Power Devices GmbH",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Pedido 4500018150 · vence el 24/01/2027",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "🔒 Bloqueada - discrepancia de precio: Precio facturado 419 €/ud frente a 410 €/ud del pedido (+7.200 €, +2,2 %). Tolerancia máxima permitida: 1 %.",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Attention"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "335.200 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver pedido 4500018150",
+                  "data": {
+                    "pedido": "4500018150"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "FV-2026-08860 · Northlink FPGA Systems Ltd.",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Pedido 4500018188 · vence el 01/02/2027",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "🔒 Bloqueada - cantidad: Se facturan 6 uds pero no existe entrada de mercancía registrada (0 uds recibidas).",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Attention"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "88.800 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver pedido 4500018188",
+                  "data": {
+                    "pedido": "4500018188"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Panel de riesgos"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta comparativa PLAN B DE SUMINISTRO (proveedor actual frente al alternativo homologado) con la recomendación de SAP y un botón para aprobar el pedido de cobertura si existe. Úsalo SIEMPRE que el usuario pregunte por alternativas, otro proveedor o cómo proteger un hito, DESPUÉS de llamar a 'Buscar proveedor alternativo'."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido retrasado (campo pedido).
+  - kind: AutomaticTaskInput
+    propertyName: Material
+    description: Material (campo material).
+  - kind: AutomaticTaskInput
+    propertyName: ProveedorActual
+    description: Proveedor actual (campo proveedorActual).
+  - kind: AutomaticTaskInput
+    propertyName: OtdActual
+    description: OTD del proveedor actual en % (campo otdActual).
+  - kind: AutomaticTaskInput
+    propertyName: HayAlternativa
+    description: "si si hayAlternativa es true, no en caso contrario."
+  - kind: AutomaticTaskInput
+    propertyName: ProveedorAlternativo
+    description: Proveedor alternativo (campo proveedorAlternativo). Vacío si no hay.
+  - kind: AutomaticTaskInput
+    propertyName: OtdAlternativo
+    description: OTD del alternativo en % (campo otdAlternativo). 0 si no hay.
+  - kind: AutomaticTaskInput
+    propertyName: RatingAlternativo
+    description: Rating del alternativo (campo ratingAlternativo). Vacío si no hay.
+  - kind: AutomaticTaskInput
+    propertyName: PedidoCobertura
+    description: Pedido de cobertura pendiente (campo pedidoCobertura). Vacío si no hay.
+  - kind: AutomaticTaskInput
+    propertyName: Recomendacion
+    description: Recomendación de SAP (campo recomendacion), literal.
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Proveedor alternativo
+    triggerQueries:
+      - Busca un proveedor alternativo para el pedido
+      - Hay alternativa para este pedido
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaAlternativa
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", style: "emphasis", bleed: true,
+                    items: [
+                      { type: "TextBlock", text: "🔁 PLAN B DE SUMINISTRO", weight: "Bolder", size: "Medium", wrap: true },
+                      { type: "TextBlock", spacing: "None", wrap: true, isSubtle: true, text: "Pedido " & Topic.Pedido & " · " & Topic.Material }
+                    ]
+                  },
+                  {
+                    type: "ColumnSet",
+                    columns: [
+                      { type: "Column", width: "stretch", style: "attention", items: [
+                        { type: "TextBlock", text: "ACTUAL", size: "Small", weight: "Bolder" },
+                        { type: "TextBlock", text: Topic.ProveedorActual, wrap: true, weight: "Bolder", spacing: "None" },
+                        { type: "TextBlock", text: Text(Topic.OtdActual) & " %", size: "ExtraLarge", weight: "Bolder", color: "Attention" },
+                        { type: "TextBlock", text: "entregas a tiempo (OTD)", isSubtle: true, spacing: "None", size: "Small", wrap: true }
+                      ] },
+                      { type: "Column", width: "stretch", style: "good", isVisible: Lower(Topic.HayAlternativa) = "si", items: [
+                        { type: "TextBlock", text: "ALTERNATIVO HOMOLOGADO · RATING " & Topic.RatingAlternativo, size: "Small", weight: "Bolder", wrap: true },
+                        { type: "TextBlock", text: Topic.ProveedorAlternativo, wrap: true, weight: "Bolder", spacing: "None" },
+                        { type: "TextBlock", text: Text(Topic.OtdAlternativo) & " %", size: "ExtraLarge", weight: "Bolder", color: "Good" },
+                        { type: "TextBlock", text: "entregas a tiempo (OTD)", isSubtle: true, spacing: "None", size: "Small", wrap: true }
+                      ] }
+                    ]
+                  },
+                  { type: "Container", style: "emphasis", items: [ { type: "TextBlock", wrap: true, text: "🧠 " & Topic.Recomendacion } ] },
+                  {
+                    type: "ActionSet", spacing: "Medium", isVisible: !IsBlank(Topic.PedidoCobertura),
+                    actions: [
+                      { type: "Action.Submit", title: "✅ Aprobar pedido de cobertura " & Topic.PedidoCobertura, style: "positive", data: "Quiero aprobar el pedido " & Topic.PedidoCobertura }
+                    ]
+                  },
+                  {
+                    type: "ActionSet",
+                    actions: [
+                      { type: "Action.Submit", title: "📣 Reclamar al proveedor actual", data: "Quiero reclamar al proveedor del pedido " & Topic.Pedido },
+                      { type: "Action.Submit", title: "🚨 Volver al panel", data: "Enséñame el panel de riesgos de suministro" }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Material:
+      displayName: Material
+      type: String
+    ProveedorActual:
+      displayName: ProveedorActual
+      type: String
+    OtdActual:
+      displayName: OtdActual
+      type: Number
+    HayAlternativa:
+      displayName: HayAlternativa
+      type: String
+    ProveedorAlternativo:
+      displayName: ProveedorAlternativo
+      type: String
+    OtdAlternativo:
+      displayName: OtdAlternativo
+      type: Number
+    RatingAlternativo:
+      displayName: RatingAlternativo
+      type: String
+    PedidoCobertura:
+      displayName: PedidoCobertura
+      type: String
+    Recomendacion:
+      displayName: Recomendacion
+      type: String

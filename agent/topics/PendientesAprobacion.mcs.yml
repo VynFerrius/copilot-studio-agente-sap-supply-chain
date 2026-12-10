@@ -1,0 +1,88 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta adaptativa con los PEDIDOS PENDIENTES DE APROBACIÓN y botones para aprobar, rechazar o revisar cada uno. Úsalo SIEMPRE que el usuario pregunte qué tiene pendiente de aprobar, DESPUÉS de llamar a la herramienta 'Consultar pedidos pendientes de aprobación'. Rellena Pendientes con TODOS los pedidos devueltos, en el mismo orden."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pendientes
+    description: "Pedidos devueltos por 'Consultar pedidos pendientes de aprobación', separados por ';'. Cada uno con el formato 'pedido|descripcion|proveedor|programa|importe sin formato|prioridad|solicitante|controlExport|nivelAprobacion'. Ejemplo: '4500018245|8 módulos T/R banda S de cobertura|Iberia Microwave Solutions S.A.|PRG-LTR25|153600|Urgente|Marta Ibarra Soler|UE Dual-Use|Director/a de Programa'. No uses | ni ; dentro de los textos."
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Pendientes de aprobación
+    triggerQueries:
+      - Qué pedidos tengo pendientes de aprobar
+      - Mis aprobaciones pendientes
+
+  actions:
+    - kind: SetVariable
+      id: setFilas
+      variable: Topic.Filas
+      value: |-
+        =ForAll(Split(Topic.Pendientes, ";"),
+          {
+            pedido: Trim(Index(Split(Value, "|"), 1).Value),
+            descripcion: Index(Split(Value, "|"), 2).Value,
+            proveedor: Index(Split(Value, "|"), 3).Value,
+            programa: Index(Split(Value, "|"), 4).Value,
+            importe: Value(Index(Split(Value, "|"), 5).Value),
+            prioridad: Trim(Index(Split(Value, "|"), 6).Value),
+            solicitante: Index(Split(Value, "|"), 7).Value,
+            export: Trim(Index(Split(Value, "|"), 8).Value),
+            nivel: Index(Split(Value, "|"), 9).Value
+          })
+
+    - kind: SendActivity
+      id: tarjetaPendientes
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", style: "emphasis", bleed: true,
+                    items: [
+                      { type: "TextBlock", text: "✅ PENDIENTES DE APROBACIÓN", weight: "Bolder", size: "Medium", wrap: true },
+                      { type: "TextBlock", spacing: "None", wrap: true,
+                        text: CountRows(Topic.Filas) & " pedidos · " & Text(Sum(Topic.Filas, importe), "#,##0", "es-ES") & " € esperando tu decisión" }
+                    ]
+                  },
+                  {
+                    type: "Container",
+                    items: ForAll(Topic.Filas,
+                      {
+                        type: "Container", separator: true, spacing: "Medium",
+                        items: [
+                          { type: "ColumnSet", columns: [
+                            { type: "Column", width: "stretch", items: [
+                              { type: "TextBlock", weight: "Bolder", wrap: true, text: pedido & " · " & descripcion },
+                              { type: "TextBlock", spacing: "None", isSubtle: true, wrap: true, text: proveedor & " · " & programa & " · Solicita: " & solicitante },
+                              { type: "TextBlock", spacing: "Small", wrap: true, size: "Small",
+                                color: If(export = "ITAR", "Attention", "Accent"),
+                                text: If(export = "ITAR", "⛔ ITAR · requiere licencia DSP-5 · ", If(prioridad = "Urgente", "⚡ URGENTE · ", "")) & "Nivel: " & nivel }
+                            ] },
+                            { type: "Column", width: "auto", verticalContentAlignment: "Center", items: [
+                              { type: "TextBlock", weight: "Bolder", size: "Medium", horizontalAlignment: "Right", text: Text(importe, "#,##0", "es-ES") & " €" }
+                            ] }
+                          ] },
+                          { type: "ActionSet", actions: [
+                            { type: "Action.Submit", title: "✅ Aprobar", style: "positive", data: "Quiero aprobar el pedido " & pedido },
+                            { type: "Action.Submit", title: "❌ Rechazar", style: "destructive", data: "Quiero rechazar el pedido " & pedido },
+                            { type: "Action.Submit", title: "🔎 Revisar", data: "Enséñame el detalle del pedido " & pedido }
+                          ] }
+                        ]
+                      })
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pendientes:
+      displayName: Pendientes
+      type: String

@@ -1,0 +1,79 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "style": "attention",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "⛔",
+                  "wrap": true,
+                  "size": "ExtraLarge"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "SAP ha bloqueado la operación",
+                  "wrap": true,
+                  "weight": "Bolder",
+                  "size": "Medium"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Registrado el 09/12/2026 14:46 por Marta Ibarra Soler",
+                  "wrap": true,
+                  "spacing": "None",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Bloqueado por Control de Exportaciones: RadHard Components Inc. suministra material sujeto a ITAR. Antes de aprobar se necesita la licencia DSP-5 validada por Trade Compliance (POL-COMP-07, apartado 5).",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "➡️ Siguiente paso: Solicitar validación a Trade Compliance (tradecompliance@empresa-demo.example) adjuntando el end-user statement.",
+          "wrap": true
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "pendientes",
+      "title": "✅ Ver pendientes"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Panel de riesgos"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+ID;descripcion;numeroParte;criticidad;stock;stockSeguridad;unidad;leadTimeDias;precioUnitario;proveedorHabitual_ID;proveedorAlternativo_ID
+MAT-TR-0450;Módulo T/R banda S GaN 4 canales;TRM-S4-GAN-0450;Crítica;12;40;UN;120;18500;PRV-1001;PRV-1011
+MAT-GAN-0120;Transistor HEMT GaN 50 W banda S;GAN-HEMT-50S;Crítica;860;600;UN;90;410;PRV-1002;
+MAT-FPGA-7781;FPGA rad-tolerant para procesado de señal;RT-FPGA-7781;Crítica;6;10;UN;180;23900;PRV-1003;PRV-1008
+MAT-RAD-0201;Radomo composite LTR-25;RDM-LTR-0201;Alta;1;1;UN;150;186000;PRV-1004;
+MAT-EOIR-3300;Torreta EO/IR estabilizada 15 pulgadas;EOIR-T15-3300;Crítica;0;2;UN;200;412000;PRV-1005;
+MAT-CBL-1180;Mazo de cables antena-procesador;HRN-ANT-1180;Media;34;20;UN;45;2350;PRV-1006;
+MAT-CLD-0090;Placa fría de refrigeración líquida;CLP-LQ-0090;Alta;8;12;UN;75;7800;PRV-1007;
+MAT-PRC-5520;Placa de procesado digital DBF;DBF-PB-5520;Crítica;3;6;UN;140;31200;PRV-1008;PRV-1003
+MAT-MEC-2040;Chasis mecanizado aluminio 7075;CHS-7075-2040;Alta;5;8;UN;60;4900;PRV-1009;
+MAT-BAT-0760;Batería Li-ion 28 V para UAV;BAT-28V-0760;Alta;14;10;UN;70;6400;PRV-1010;
+MAT-LRU-6610;Kit de reparación LRU aviónica (tarjeta CPU);LRU-KIT-6610;Crítica;2;6;UN;100;14800;PRV-1008;PRV-1003

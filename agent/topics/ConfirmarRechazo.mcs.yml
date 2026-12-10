@@ -1,0 +1,99 @@
+kind: AdaptiveDialog
+modelDescription: "Muestra la tarjeta CONFIRMAR RECHAZO de un pedido SAP. Úsalo SOLO cuando el usuario pida RECHAZAR un pedido ('Quiero rechazar el pedido X'), DESPUÉS de llamar a 'Consultar detalle de un pedido' con ESE MISMO número X y ANTES de llamar a 'Rechazar pedido en SAP'. Necesitas el motivo: si el usuario no lo ha dado, pregúntalo antes y, cuando conteste, usa este tema con el mismo pedido X. Nunca lo uses para aprobaciones."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Pedido
+    description: Número de pedido que el usuario ha pedido RECHAZAR (el de su petición de rechazo, no el de mensajes anteriores sobre otros pedidos).
+  - kind: AutomaticTaskInput
+    propertyName: Motivo
+    description: Motivo del rechazo indicado por el usuario, literal.
+  - kind: AutomaticTaskInput
+    propertyName: Descripcion
+    description: Descripción del pedido.
+  - kind: AutomaticTaskInput
+    propertyName: Proveedor
+    description: Nombre del proveedor.
+  - kind: AutomaticTaskInput
+    propertyName: Programa
+    description: Nombre del programa.
+  - kind: AutomaticTaskInput
+    propertyName: Importe
+    description: Importe en euros, número sin formato.
+  - kind: AutomaticTaskInput
+    propertyName: Solicitante
+    description: Solicitante del pedido (campo solicitante).
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Confirmar rechazo
+    triggerQueries:
+      - Quiero rechazar el pedido
+      - Rechaza el pedido
+
+  actions:
+    - kind: SendActivity
+      id: tarjetaConfirmacion
+      activity:
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: |-
+              ={
+                type: "AdaptiveCard",
+                '$schema': "http://adaptivecards.io/schemas/adaptive-card.json",
+                version: "1.5",
+                msteams: { width: "Full" },
+                body: [
+                  {
+                    type: "Container", bleed: true, style: "attention",
+                    items: [
+                      { type: "TextBlock", weight: "Bolder", size: "Medium", wrap: true, text: "✍️ CONFIRMAR RECHAZO" },
+                      { type: "TextBlock", spacing: "None", wrap: true, text: "El rechazo se registrará en SAP a tu nombre y se notificará al solicitante." }
+                    ]
+                  },
+                  {
+                    type: "FactSet",
+                    facts: [
+                      { title: "Pedido", value: Topic.Pedido },
+                      { title: "Descripción", value: Topic.Descripcion },
+                      { title: "Proveedor", value: Topic.Proveedor },
+                      { title: "Programa", value: Topic.Programa },
+                      { title: "Importe", value: Text(Topic.Importe, "#,##0", "es-ES") & " €" },
+                      { title: "Solicitante", value: Topic.Solicitante }
+                    ]
+                  },
+                  { type: "Container", style: "emphasis", items: [ { type: "TextBlock", wrap: true, text: "📝 Motivo: " & Topic.Motivo } ] },
+                  {
+                    type: "ActionSet", spacing: "Medium",
+                    actions: [
+                      { type: "Action.Submit", style: "destructive", title: "❌ Confirmar rechazo", data: "Sí, confirmo: rechaza el pedido " & Topic.Pedido & ". Motivo: " & Topic.Motivo },
+                      { type: "Action.Submit", title: "Cancelar", data: "Cancela, no hagas nada con el pedido " & Topic.Pedido }
+                    ]
+                  }
+                ]
+              }
+
+inputType:
+  properties:
+    Pedido:
+      displayName: Pedido
+      type: String
+    Motivo:
+      displayName: Motivo
+      type: String
+    Descripcion:
+      displayName: Descripcion
+      type: String
+    Proveedor:
+      displayName: Proveedor
+      type: String
+    Programa:
+      displayName: Programa
+      type: String
+    Importe:
+      displayName: Importe
+      type: Number
+    Solicitante:
+      displayName: Solicitante
+      type: String

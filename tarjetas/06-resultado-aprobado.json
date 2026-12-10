@@ -1,0 +1,79 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "style": "good",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "✅",
+                  "wrap": true,
+                  "size": "ExtraLarge"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Hecho en SAP · pedido 4500018245 aprobado",
+                  "wrap": true,
+                  "weight": "Bolder",
+                  "size": "Medium"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Registrado el 09/12/2026 14:46 por Marta Ibarra Soler",
+                  "wrap": true,
+                  "spacing": "None",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Pedido 4500018245 aprobado (153.600 €, nivel Director/a de Programa). El compromiso del programa Radar 3D LTR-25 (vigilancia aérea) se ha actualizado en SAP.",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "➡️ Siguiente paso: SAP enviará el pedido a Iberia Microwave Solutions S.A. (ofertas@ims.example.es) en la próxima ejecución de salida de mensajes.",
+          "wrap": true
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "pendientes",
+      "title": "✅ Ver pendientes"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "panel",
+      "title": "🚨 Panel de riesgos"
+    }
+  ]
+}

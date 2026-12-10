@@ -1,0 +1,37 @@
+{
+  "name": "sap-compras-demo",
+  "version": "1.0.0",
+  "description": "Servicio SAP CAP (OData V4) con datos ficticios de compras de componentes críticos para programas de Defensa - demo",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch"
+  },
+  "dependencies": {
+    "@sap/cds": "^9",
+    "@cap-js/sqlite": "^2",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9"
+  },
+  "allowScripts": {
+    "better-sqlite3": true
+  },
+  "cds": {
+    "requires": {
+      "db": { "kind": "sqlite", "credentials": { "url": ":memory:" } },
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": { "demo": { "password": "demo", "roles": [] } }
+        }
+      },
+      "[production]": {
+        "auth": { "kind": "basic" }
+      }
+    },
+    "features": { "in_memory_db": true }
+  }
+}

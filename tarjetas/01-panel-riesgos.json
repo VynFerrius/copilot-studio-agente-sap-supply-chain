@@ -1,0 +1,521 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🚨 PANEL DE RIESGOS DE SUMINISTRO",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+        },
+        {
+          "type": "TextBlock",
+          "text": "2 pedidos en ROJO · 592.000 € con impacto en hitos",
+          "wrap": true,
+          "spacing": "None",
+          "color": "Attention",
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Fuente: SAP · 09/12/2026 14:45",
+          "wrap": true,
+          "spacing": "None",
+          "isSubtle": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "items": [
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🔴",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018231 · 24 módulos T/R banda S para la antena del LTR-25",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Radar 3D LTR-25 (vigilancia aérea) · Microondas Avanzadas Tres Cantos S.L.",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "+42 días · llega el 26/01/2027 · ⚠️ Hito 'FAT del subsistema de antena (módulos T/R)' el 20/01/2027",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Attention"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "444.000 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018231"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🔴",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018188 · 10 kits de reparación LRU (tarjeta CPU) - lote 3",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Halcón II - Soporte MRO aviónica · Northlink FPGA Systems Ltd.",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "+14 días · llega el 19/12/2026 · ⚠️ Hito 'Entrega del lote 3 de LRUs reparadas' el 22/12/2026",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Attention"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "148.000 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018188"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🟠",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018201 · 16 chasis mecanizados aluminio 7075",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "NGWS - Pilar Sensores (demostrador AESA) · Mecanizados Aeronáuticos Getafe S.L.",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "+21 días · llega el 22/12/2026",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Warning"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "78.400 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018201"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🟠",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018199 · 2 torretas EO/IR estabilizadas 15 pulgadas",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "UAV táctico SIRIO - carga de pago EO/IR · Precision Optics Toulouse SAS",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "+4 días · llega el 24/12/2026",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Warning"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "824.000 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018199"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🟠",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018245 · 8 módulos T/R banda S de cobertura del pedido 4500018231 (proveedor alternativo)",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Radar 3D LTR-25 (vigilancia aérea) · Iberia Microwave Solutions S.A.",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Pendiente aprobación",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Warning"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "153.600 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018245"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "separator": true,
+          "spacing": "Medium",
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "🟠",
+                      "wrap": true,
+                      "size": "ExtraLarge"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "4500018252 · 12 FPGA rad-tolerant para el procesador del demostrador AESA",
+                      "wrap": true,
+                      "weight": "Bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "NGWS - Pilar Sensores (demostrador AESA) · RadHard Components Inc.",
+                      "wrap": true,
+                      "spacing": "None",
+                      "isSubtle": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Pendiente aprobación",
+                      "wrap": true,
+                      "spacing": "Small",
+                      "color": "Warning"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "Center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "286.800 €",
+                      "wrap": true,
+                      "weight": "Bolder",
+                      "horizontalAlignment": "Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "ActionSet",
+              "actions": [
+                {
+                  "type": "Action.Submit",
+                  "id": "detalle",
+                  "title": "🔎 Ver detalle",
+                  "data": {
+                    "pedido": "4500018252"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "id": "pendientes",
+      "title": "✅ Pendientes de aprobar"
+    },
+    {
+      "type": "Action.Submit",
+      "id": "programa",
+      "title": "📊 Estado de un programa"
+    }
+  ]
+}
