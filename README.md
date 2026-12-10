@@ -16,6 +16,46 @@ El agente detecta los pedidos que ponen en riesgo hitos contractuales y permite 
 
 ---
 
+## Qué se ha hecho, en resumen
+
+1. **Se ha simulado la parte de Compras (MM) y Cuentas a Pagar de SAP S/4HANA** para el proceso *Procure-to-Pay* de un fabricante de sistemas de Defensa. Se ha hecho con **SAP CAP** (el framework oficial de SAP para servicios en SAP BTP), que expone **OData V4**, el mismo protocolo que S/4HANA.
+2. Se ha cargado con **datos ficticios coherentes**: 5 programas con hitos contractuales, 11 proveedores homologados (rating, OTD y control de exportación ITAR o de doble uso), 11 materiales críticos, 14 pedidos de compra, 5 facturas y reclamaciones.
+3. Se han programado **reglas de negocio en el lado de SAP**:
+   - niveles de aprobación por importe;
+   - bloqueo de proveedores ITAR;
+   - Comité de Compras por encima de 500.000 €;
+   - estados válidos para cada operación;
+   - actualización del presupuesto comprometido del programa.
+
+   El agente **no puede saltárselas**.
+4. Se ha **publicado en la nube**: Azure Container Apps (o SAP BTP), con autenticación básica.
+5. Se ha creado un **conector personalizado** de Power Platform a partir de un OpenAPI en español, con 9 operaciones.
+6. Se ha creado el **agente de Copilot Studio (harness estándar)** por API de Dataverse, con:
+   - instrucciones;
+   - 9 herramientas;
+   - 14 topics con **tarjetas adaptativas y botones** (panel, ficha, confirmaciones, resultado, cancelación y menú).
+
+## Qué API de SAP se simula
+
+El servicio de demo agrupa en un solo endpoint lo que en un **SAP S/4HANA** real ofrecen varias APIs estándar del [SAP Business Accelerator Hub](https://api.sap.com). La tabla indica **la API real a la que corresponde cada operación** (equivalencia orientativa) y **para qué la usa el agente**:
+
+| Operación del agente | Qué simula en SAP | API estándar equivalente en S/4HANA | Para qué |
+|---|---|---|---|
+| **Consultar panel de riesgos** | Pedidos abiertos con fecha estimada frente al hito del proyecto | *Purchase Order* (`API_PURCHASEORDER_PROCESS_SRV` / `api_purchaseorder_2`) + *Enterprise Project* (`API_ENTERPRISE_PROJECT_SRV`) | Detectar los retrasos que amenazan hitos contractuales |
+| **Consultar resumen de un programa** | Estado de compras de un proyecto o elemento PEP: compromiso frente a presupuesto | *Enterprise Project* + *Purchase Order* | Visión del director de programa |
+| **Consultar detalle de un pedido** | Cabecera y posiciones del pedido, proveedor, material, stock y facturas | *Purchase Order* + *Business Partner* (`API_BUSINESS_PARTNER`) + *Material Stock* (`API_MATERIAL_STOCK_SRV`) + *Supplier Invoice* | Todo el contexto de un pedido en una ficha |
+| **Consultar pedidos pendientes de aprobación** | Pedidos con estrategia de liberación pendiente | *Purchase Order* (estado de liberación) / bandeja de *SAP Flexible Workflow* | La bandeja de aprobaciones del responsable |
+| **Aprobar pedido / Rechazar pedido** | Liberación o rechazo del pedido según el nivel de aprobación | *Release Purchase Order* / decisión de *Flexible Workflow* (en S/4HANA suele exponerse con un servicio de liberación o con SAP Build Process Automation) | Aprobar desde Teams con *human in the loop* |
+| **Reclamar al proveedor** | Mensaje o nota de reclamación de entrega (*dunning* de confirmaciones) | *Purchase Order* (notas y confirmaciones) o *SAP Business Network* | Pedir una nueva fecha y un plan de recuperación |
+| **Buscar proveedor alternativo** | Registro info / lista de fuentes de aprovisionamiento | *Purchasing Info Record* (`API_INFORECORD_PROCESS_SRV`) / *Source List* | Activar una segunda fuente homologada |
+| **Consultar facturas bloqueadas** | Facturas bloqueadas para pago por la conciliación a tres bandas | *Supplier Invoice* (`API_SUPPLIERINVOICE_PROCESS_SRV`) | Resolver discrepancias de precio o cantidad |
+
+> Los nombres de las APIs son los del catálogo público de SAP para S/4HANA, como referencia. Antes de un proyecto real, verifica en el Business Accelerator Hub la versión disponible en el sistema del cliente (On-Premise o Cloud, OData V2 o V4).
+
+**Paso a un SAP real:** se sustituye el `host` del OpenAPI (o el conector) por las APIs del S/4HANA del cliente, publicadas mediante **Azure API Management**, SAP BTP Destination o *on-premises data gateway*. Las herramientas y los topics del agente no cambian. Si las APIs reales tienen otra forma, una capa ligera (APIM o CAP) adapta el contrato.
+
+---
+
 ## Arquitectura
 
 ```mermaid
@@ -23,7 +63,7 @@ flowchart LR
   U[Usuario<br/>Teams · M365 Copilot · Web] --> A[Copilot Studio<br/>harness estándar<br/>orquestación generativa]
   A -- 9 herramientas --> C[Conector personalizado<br/>OpenAPI 2.0 · autenticación básica]
   C -- HTTPS --> S[Servicio SAP CAP<br/>OData V4<br/>SAP BTP o Azure Container Apps]
-  A -- 11 topics --> T[Tarjetas adaptativas<br/>Power Fx]
+  A -- 14 topics --> T[Tarjetas adaptativas<br/>Power Fx]
 ```
 
 **Cómo trabaja el agente (patrón usado):**
